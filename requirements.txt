@@ -1,7 +1,11 @@
---extra-index-url https://download.pytorch.org/whl/cpu
 -e .
-torch==2.7.1+cpu
-torchvision==0.22.1+cpu
+# Use official CPU wheels for the documented Windows and Community Cloud runtimes.
+torch @ https://download-r2.pytorch.org/whl/cpu/torch-2.7.1%2Bcpu-cp312-cp312-manylinux_2_28_x86_64.whl#sha256=8f8b3cfc53010a4b4a3c7ecb88c212e9decc4f5eeb6af75c3c803937d2d60947 ; python_version == "3.12" and sys_platform == "linux" and platform_machine == "x86_64"
+torchvision @ https://download-r2.pytorch.org/whl/cpu/torchvision-0.22.1%2Bcpu-cp312-cp312-manylinux_2_28_x86_64.whl#sha256=b5fa7044bd82c6358e8229351c98070cf3a7bf4a6e89ea46352ae6c65745ef94 ; python_version == "3.12" and sys_platform == "linux" and platform_machine == "x86_64"
+torch @ https://download-r2.pytorch.org/whl/cpu/torch-2.7.1%2Bcpu-cp312-cp312-win_amd64.whl#sha256=0bc887068772233f532b51a3e8c8cfc682ae62bef74bf4e0c53526c8b9e4138f ; python_version == "3.12" and sys_platform == "win32" and platform_machine == "AMD64"
+torchvision @ https://download-r2.pytorch.org/whl/cpu/torchvision-0.22.1%2Bcpu-cp312-cp312-win_amd64.whl#sha256=433cb4dbced7291f17064cea08ac1e5aebd02ec190e1c207d117ad62a8961f2b ; python_version == "3.12" and sys_platform == "win32" and platform_machine == "AMD64"
+torch==2.7.1 ; python_version != "3.12" or ((sys_platform != "linux" or platform_machine != "x86_64") and (sys_platform != "win32" or platform_machine != "AMD64"))
+torchvision==0.22.1 ; python_version != "3.12" or ((sys_platform != "linux" or platform_machine != "x86_64") and (sys_platform != "win32" or platform_machine != "AMD64"))
 Flask==3.1.3
 streamlit==1.68.0
 requests>=2.32,<3
