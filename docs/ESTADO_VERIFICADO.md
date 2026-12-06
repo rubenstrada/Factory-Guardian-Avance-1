@@ -7,4 +7,6 @@
 
 - **Revisión de video.** Cinco regresiones adicionales y 41 pruebas en total. La API y Streamlit analizaron el clip de capacitación con diez fotogramas y marcaron un tramo de 0 a 2 s. Se verificaron la aclaración de dos zonas y el rechazo de una imagen uniforme. [Método](revision_video.md) · [Evidencia del clip](../artifacts/video/video_verification.json)
 
+- **Despliegue público.** Verificado el 5 de diciembre de 2026 en Streamlit Community Cloud. Pasaron las comprobaciones de acceso HTTP, texto con reglas y SVM, clasificación de imagen y validación de formulario. La revisión de disponibilidad del detector de clips elevó la suite a 42 pruebas aprobadas. [Aplicación pública](https://factory-guardian-rubenstrada.streamlit.app/) · [Registro de despliegue](../artifacts/deployment_verification.json)
+
 Fuente académica `09_DESARROLLO_APLICACIONES_IA.md`, Avance de proyecto 2 y Proyecto Final. FUENTE `curso_original/raw/api/assignments_page_0001_3c45ff1c4f8c.json`.

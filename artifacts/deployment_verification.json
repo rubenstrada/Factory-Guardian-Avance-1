@@ -1,0 +1,40 @@
+{
+  "url": "https://factory-guardian-rubenstrada.streamlit.app/",
+  "public_access_enabled": true,
+  "verified_inference": true,
+  "checked_at": "2026-12-05T23:18:11.267384-06:00",
+  "provider": "Streamlit Community Cloud",
+  "python": "3.14.10",
+  "torch_cpu": "2.9.1",
+  "source_branch": "factory-guardian-entregas",
+  "app_commit": "636aa1b",
+  "root_http_status": 200,
+  "streamlit_health_http_status": 200,
+  "streamlit_health": "ok",
+  "browser_observations": [
+    {
+      "case": "Solicitud vacía",
+      "response": "Escribe una consulta o selecciona una imagen."
+    },
+    {
+      "case": "Estado NM-001",
+      "response": "NM-001: Abierto. Zona: Cruce C."
+    },
+    {
+      "case": "Muéstrame los reportes de Cruce C",
+      "response": "Cruce C tiene 4 registros disponibles.",
+      "route": "Clasificación de intención y zona validada"
+    },
+    {
+      "case": "Eventos en Cruce C con imagen",
+      "response": "Cruce C tiene 4 registros disponibles.",
+      "vision": "Operación de montacargas fuera de norma",
+      "score_uncalibrated": 0.331
+    }
+  ],
+  "public_modes": [
+    "Consulta e imagen"
+  ],
+  "video_checked_locally": true,
+  "cloudflare_tunnel": "Inicio bloqueado por la política del entorno en la sesión de preparación."
+}
