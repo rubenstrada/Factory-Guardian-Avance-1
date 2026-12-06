@@ -4,7 +4,7 @@ Asistente en español para consultar antecedentes ficticios sobre interacciones 
 
 El trabajo parte del [Avance 1](docs/reporte.md). El chatbot NLTK, la base JSON, el notebook, la terminal y sus pruebas siguen disponibles. El Avance 2 incorpora TF-IDF, SVM y EfficientNet-B0. La aplicación final coordina los módulos mediante un agente híbrido que se utiliza desde Streamlit y una API REST Flask.
 
-[Abrir Factory Guardian en Streamlit Community Cloud](https://factory-guardian-rubenstrada.streamlit.app/). La versión pública incluye consultas y clasificación de imágenes. El modo de video aparece cuando su detector está disponible en el backend.
+[Abrir Factory Guardian en Streamlit Community Cloud](https://factory-guardian-rubenstrada.streamlit.app/). La versión pública incluye consultas, clasificación de imágenes y un reproductor para referencias de YouTube. El análisis de archivos MP4 aparece cuando su detector está disponible en el backend.
 
 ## Ejecutar
 
@@ -20,6 +20,8 @@ En la página, escribe `Estado NM-001`, adjunta un JPEG, PNG o WebP o marca **Us
 La terminal del Avance 1 sigue disponible con `python -m factory_guardian.cli`. Para ejecutar Flask en `127.0.0.1:5000` de forma independiente usa `python -m web.api`. Flask publica `GET /health` y `POST /api/v1/analyze`. El segundo recibe JSON con `message` o formulario con `message` e `image`.
 
 ## Revisión de video
+
+En **Referencia de YouTube** puedes pegar el enlace de un video, elegir el inicio y un fin opcional con el formato `m:ss` y abrir el tramo. El reproductor permite consultar el pasaje y el enlace **Abrir en YouTube** vuelve al inicio elegido. En una instalación con el detector, este formulario aparece en **Revisión de video**, junto a la carga del clip autorizado.
 
 Sube un MP4 de hasta 20 segundos o usa el clip de capacitación. La aplicación señala intervalos de proximidad aparente, con marcas de tiempo y fotogramas anotados. El seguimiento usa detección de personas y montacargas, y criterios geométricos en píxeles.
 

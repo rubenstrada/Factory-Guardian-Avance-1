@@ -10,6 +10,8 @@ La clasificación de escenas con EfficientNet-B0 sigue resolviendo el requisito 
 
 ## Recorrido de video
 
+**Referencia de YouTube.** Pega un enlace a un video individual y elige las marcas de inicio y fin. El reproductor oficial abre el tramo en el navegador. Para pedir inferencia, carga el fragmento de tu archivo original autorizado en la sección MP4. El detector procesa ese archivo y muestra sus resultados desde el segundo cero del recorte. [Parámetros del reproductor de YouTube](https://developers.google.com/youtube/player_parameters)
+
 1. Streamlit acepta un MP4 de hasta 20 segundos, 10 MiB y 1920 × 1080 píxeles. El usuario puede cargar un clip propio o elegir el clip de capacitación. Flask valida la solicitud.
 2. PyAV decodifica el clip en memoria y se muestrea un fotograma cada 0,5 segundos. Grounding DINO Tiny devuelve cajas de personas y montacargas mediante las etiquetas `person` y `forklift`. Se usa un checkpoint publicado por IDEA-Research y fijado por revisión, sin ajuste con los clips de capacitación.
 3. El seguimiento asocia detecciones de la misma clase en fotogramas consecutivos por su intersección geométrica. La separación se calcula en la imagen entre puntos inferiores centrales y se divide por el ancho en píxeles de la caja del montacargas. Se excluyen puntos de persona dentro de la caja del vehículo para reducir casos que podrían corresponder al operador.

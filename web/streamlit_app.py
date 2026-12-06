@@ -9,6 +9,8 @@ from threading import Thread
 import requests
 import streamlit as st
 
+from web.youtube import youtube_reference
+
 DEMO = Path(__file__).resolve().parents[1] / "data/demo"
 SAMPLE = DEMO / "escena_montacargas.jpg"
 SAMPLE_CLIP = DEMO / "clip_montacargas.mp4"
@@ -140,6 +142,29 @@ def show_clip(clip, result):
     )
 
 
+def youtube_workspace():
+    st.subheader("Referencia de YouTube")
+    with st.form("youtube_reference"):
+        url = st.text_input("Enlace de YouTube", placeholder="https://youtu.be/…", max_chars=2048)
+        first, last = st.columns(2)
+        start = first.text_input("Desde (m:ss)", value="0:00", max_chars=8)
+        end = last.text_input("Hasta (m:ss, opcional)", placeholder="0:20", max_chars=8)
+        submitted = st.form_submit_button("Abrir tramo", type="primary")
+
+    if submitted:
+        st.session_state.pop("youtube_preview", None)
+        try:
+            st.session_state["youtube_preview"] = youtube_reference(url, start, end)
+        except ValueError as exc:
+            st.error(str(exc))
+            return
+    if "youtube_preview" in st.session_state:
+        reference = st.session_state["youtube_preview"]
+        # Only the validated video ID and integer timestamps reach the embedded player.
+        st.iframe(reference.embed_url, height=390, alt="Reproductor de YouTube")
+        st.link_button("Abrir en YouTube desde el inicio elegido", reference.watch_url)
+
+
 def clip_workspace():
     from factory_guardian.video import MAX_SECONDS, MAX_VIDEO_BYTES
 
@@ -209,10 +234,17 @@ def video_available():
 def main():
     st.set_page_config(page_title="Factory Guardian", page_icon="FG", layout="centered")
     st.title("Factory Guardian")
-    workspace = "Consulta e imagen"
-    if video_available():
-        workspace = st.radio("Recorrido", ["Consulta e imagen", "Revisión de video"], horizontal=True)
+    can_analyze_video = video_available()
+    video_label = "Revisión de video" if can_analyze_video else "Referencia de YouTube"
+    workspace = st.radio("Recorrido", ["Consulta e imagen", video_label], horizontal=True)
     if workspace == "Consulta e imagen":
         image_workspace()
-    else:
+        return
+
+    youtube_workspace()
+    if can_analyze_video:
+        st.divider()
+        st.subheader("Analizar un clip MP4")
         clip_workspace()
+    else:
+        st.caption("Para analizar un MP4 autorizado, usa la instalación de Factory Guardian con el detector de video.")
