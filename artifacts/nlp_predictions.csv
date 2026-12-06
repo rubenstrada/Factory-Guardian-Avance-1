@@ -1,0 +1,36 @@
+text,expected,predicted,correct
+Qué registros existen en Pasillo B,consultar_eventos,consultar_procedimiento,0
+Revisa el estado del incidente NM-003,consultar_estado,consultar_estado,1
+Estatus del registro NM-001,consultar_estado,consultar_estado,1
+Qué tal,saludo,saludo,1
+Necesito orientación para usar esto,ayuda,consultar_procedimiento,0
+Indicaciones para el andén A,consultar_procedimiento,consultar_eventos,0
+Buenas,saludo,saludo,1
+Consultar procedimiento en Pasillo B,consultar_procedimiento,consultar_procedimiento,1
+Dónde está la guía de Cruce C,consultar_procedimiento,consultar_procedimiento,1
+Puedes activar alarmas,alcance,alcance,1
+Confirma estatus de NM-002,consultar_estado,consultar_estado,1
+Haces seguimiento con cámaras,alcance,ayuda,0
+Orientación documentada para Pasillo B,consultar_procedimiento,consultar_procedimiento,1
+Necesito saber si NM-004 está cerrado,consultar_estado,consultar_estado,1
+Puedes registrar una observación,alcance,alcance,1
+Muchas gracias hasta luego,despedida,despedida,1
+Qué guía aplica en Cruce C,consultar_procedimiento,consultar_procedimiento,1
+Dime el número de eventos de Pasillo B,consultar_eventos,consultar_eventos,1
+Gracias adiós,despedida,despedida,1
+Funcionas con alertas en tiempo real,alcance,alcance,1
+Necesito ayuda,ayuda,alcance,0
+Chao,despedida,despedida,1
+Busco el identificador NM-004,consultar_estado,consultar_estado,1
+Cerrar consulta,despedida,ayuda,0
+Adiós,despedida,despedida,1
+Necesito un conteo de eventos,consultar_eventos,consultar_eventos,1
+Hola necesito orientación,saludo,saludo,1
+Cómo funciona el bot,ayuda,ayuda,1
+Qué cosas no puedes hacer,alcance,ayuda,0
+Ayuda,ayuda,alcance,0
+Hola asistente,saludo,saludo,1
+Dime qué puedo consultar,ayuda,ayuda,1
+Qué tal asistente,saludo,despedida,0
+Busco incidentes de la zona Cruce C,consultar_eventos,consultar_eventos,1
+Quiero consultar incidentes en Andén A,consultar_eventos,consultar_eventos,1

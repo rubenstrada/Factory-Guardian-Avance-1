@@ -1,83 +1,43 @@
-# Factory Guardian — Avance 1
+# Factory Guardian
 
-Chatbot de consultas en Python 3.10+ que utiliza NLTK para tokenizar mensajes y reglas para identificar la consulta. Trabaja con cuatro registros ficticios sobre interacción entre peatones y montacargas y con una guía demostrativa.
+Asistente académico en español para consultar antecedentes ficticios sobre interacciones entre peatones y montacargas y clasificar escenas sintéticas de almacén. Está dirigido a supervisores y personal de seguridad. El registro conserva cuatro eventos de ejemplo y una guía demostrativa.
 
-La idea de Factory Guardian surgió de una propuesta de hackathon. Para este avance decidí concentrarme en la necesidad de un supervisor de recuperar antecedentes: consultar registros por zona, revisar su estado y encontrar una guía. Acoté el desarrollo a ese recorrido, de acuerdo con la consigna, antes de ampliar la plataforma.
+El trabajo parte del [Avance 1](docs/reporte.md). El chatbot NLTK, la base JSON, el notebook, la terminal y sus pruebas siguen disponibles. El Avance 2 incorpora TF-IDF, SVM y EfficientNet-B0. La aplicación final coordina los módulos mediante un agente híbrido que se utiliza desde Streamlit y una API REST Flask.
 
-Repositorio: [Factory-Guardian-Avance-1](https://github.com/rubenstrada/Factory-Guardian-Avance-1).
+## Ejecutar
 
-## Recorrer el proyecto
+Usa Python 3.12 para reproducir el entorno de evaluación y despliegue.
 
-El reporte explica el problema, la metodología y las decisiones. La guía técnica reúne el funcionamiento del código y la forma de repetir las comprobaciones.
+```powershell
+python -m pip install -r requirements.txt
+python -m streamlit run streamlit_app.py
+```
 
-| Recurso | Contenido |
-|---|---|
-| [Reporte metodológico](docs/reporte.md) | Problema, alcance, metodología, interpretación y conclusiones. |
-| [Guía técnica](docs/guia_tecnica.md) | Responsabilidades, funciones, reglas, datos y ejecución. |
-| [Decisiones](docs/decisiones.md) | Cómo acoté y organicé el avance. |
-| [Uso de IA](docs/uso_de_ia.md) | Mi participación y el apoyo recibido de Codex. |
-| [Código fuente](src/factory_guardian/) | Chatbot, interfaz de terminal, evaluador y conocimiento. |
-| [Evidencia completa](artifacts/) | Transcripciones, resultados de pruebas y comprobación del notebook. |
+En la página, escribe `Estado NM-001`, adjunta un JPEG, PNG o WebP o marca **Usar escena de demostración**. La interfaz llama a Flask por HTTP. Si `FACTORY_GUARDIAN_API_URL` está definida, usa ese servicio. De lo contrario, inicia Flask en un puerto local del mismo host con Waitress.
 
-## Ejecutar desde la raíz
+La terminal del Avance 1 sigue disponible con `python -m factory_guardian.cli`. Para ejecutar Flask en `127.0.0.1:5000` de forma independiente usa `python -m web.api`. Flask publica `GET /health` y `POST /api/v1/analyze`. El segundo recibe JSON con `message` o formulario con `message` e `image`.
 
-Con Python 3.10 o posterior:
+## Repetir la evaluación
 
 ```powershell
 python -m pip install -e ".[dev]"
-python -m factory_guardian.cli
+python -m pip install pyarrow
+python scripts/train_text.py
+python scripts/prepare_images.py
+python scripts/train_vision.py
+python -m pytest -q
+python scripts/run_conversations.py --output-dir .cache/conversaciones
+python scripts/verify_application.py
 ```
 
-Prueba `Eventos en Cruce C`, `Estado NM-001` o `Guía de Cruce C`. Las consultas son de solo lectura y cada mensaje se interpreta por separado. Si falta una zona o un ID, el chatbot solicita una pregunta completa. Para terminar la terminal, escribe `salir`.
+La última comprobación usa un servidor Flask ya iniciado. La preparación visual descarga el dataset y verifica su integridad y la separación por fotograma. El entrenamiento requiere los pesos de ImageNet de Torchvision. Los archivos de escena se descargan localmente. La imagen de demostración es `forklift_0065.jpg`, de [Jaskirat Singh Sohal](https://huggingface.co/datasets/Jsohal174/warehouse-safety-hazard-dataset), CC BY 4.0, y se redistribuye sin modificación con un nombre descriptivo. Fue elegida porque permite mostrar una inferencia acertada. Las métricas se calculan sobre el conjunto completo de prueba.
 
-## Usar desde Python
+| Recurso | Contenido |
+| --- | --- |
+| [Reporte del Avance 1](docs/reporte.md) y [guía](docs/guia_tecnica.md) | Alcance original, casos y ejecución del chatbot |
+| [Decisiones](docs/decisiones_entregas.md) | Continuidad, metodología y criterios de aceptación |
+| [Estado verificado](docs/ESTADO_VERIFICADO.md) | Evidencia y límites de las comprobaciones |
+| [Artefactos](artifacts/) | Métricas, particiones, casos HTTP y transcripciones |
+| [Modelos](models/) | Artefactos de inferencia producidos localmente |
 
-```python
-from factory_guardian.bot import FactoryGuardianBot
-
-bot = FactoryGuardianBot()
-reply = bot.respond("ayuda")
-print(reply.intent)
-print(reply.text)
-```
-
-`respond` devuelve un objeto `Reply` con la intención identificada y el texto de respuesta.
-
-## Arquitectura y flujo
-
-```mermaid
-flowchart LR
-    U[Usuario] --> N[Normalización y tokenización NLTK]
-    N --> R[Reglas de intención]
-    R -->|Consulta completa de datos| K[Base JSON cargada]
-    K --> T["Reply: intención y texto"]
-    R -->|Consulta incompleta o no reconocida| O[Orientación para reformular]
-    O --> T
-    R -->|Saludo, ayuda, alcance o despedida| T
-    T --> U
-```
-
-La base se carga al crear el chatbot. NLTK tokeniza el texto sin descargar modelos; las reglas seleccionan una respuesta o consultan los registros del JSON. El detalle de las ocho intenciones está en la [guía técnica](docs/guia_tecnica.md#orden-de-las-reglas).
-
-## Notebook y evidencia
-
-El [notebook](notebooks/Factory_Guardian_Avance_1.ipynb) contiene el recorrido del prototipo y las diez conversaciones. Como se ve en la captura, el chatbot también funcionó en Google Colab: las diez conversaciones terminaron sin fallos.
-
-![Ejecución del chatbot](artifacts/colab/ejecucion_colab.jpg)
-
-Para repetir las conversaciones y las pruebas:
-
-```powershell
-python scripts/run_conversations.py
-python -m pytest --junitxml=artifacts/test_results.xml
-```
-
-Las [diez transcripciones](artifacts/conversations.md) muestran preguntas, respuestas y resultados. Las [expectativas](tests/conversations.json) y las [salidas estructuradas](artifacts/conversations.json) permiten seguir cada comparación. El [resumen de verificación](artifacts/verification_summary.json) identifica los resultados y el entorno utilizado. La guía técnica incluye los comandos para [reconstruir el notebook](docs/guia_tecnica.md#ejecución-desde-la-raíz).
-
-## Límites
-
-Los registros y la guía son ficticios y sirven para demostrar el funcionamiento del chatbot. Las respuestas no sustituyen procedimientos de una planta real ni permiten evaluar una situación de seguridad.
-
-El avance utiliza reglas y no aprende de las conversaciones. La visión por computadora, los modelos de lenguaje, RAG y las alertas quedan como posibilidades de evolución; no forman parte de esta implementación.
-
-La idea y el alcance partieron de mí. Desarrollé esta entrega con asistencia de Codex en la implementación, las pruebas y la documentación. En la [nota de uso de IA](docs/uso_de_ia.md) explico cómo planteé el problema, qué organización buscaba a partir de mi experiencia anterior y cómo utilicé ese apoyo.
+El sistema se evaluó con registros ficticios y escenas sintéticas. Toda decisión de seguridad requiere revisión humana, procedimientos aprobados y datos representativos de la planta.

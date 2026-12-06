@@ -1,0 +1,215 @@
+{
+  "date_utc": "2026-12-06T04:17:17.104583+00:00",
+  "model": "EfficientNet-B0 ImageNet (encoder congelado en modo evaluación)",
+  "device": "cpu",
+  "torch": "2.7.1+cpu",
+  "torchvision": "0.22.1+cpu",
+  "classes": [
+    "forklift_violation",
+    "improper_stacking",
+    "obstacle",
+    "safe",
+    "spill"
+  ],
+  "seed": 42,
+  "best_epoch": 20,
+  "n_train": 582,
+  "n_val": 145,
+  "n_test": 184,
+  "dataset_manifest_sha256": "40c3aa43d5e8dbaa774d53601e1d2ba9e4a8482c8dfff33ddb3e948ef9f4cca9",
+  "model_sha256": "77fe77763ef5a0ca4436590928d7882791ed788d0eed9a62815e83d386b091ee",
+  "accuracy": 0.657608695652174,
+  "precision_macro": 0.6631730979718595,
+  "recall_macro": 0.6236497695852534,
+  "f1_macro": 0.6308119804077658,
+  "confusion_matrix": [
+    [
+      22,
+      0,
+      3,
+      6,
+      0
+    ],
+    [
+      0,
+      6,
+      1,
+      12,
+      2
+    ],
+    [
+      4,
+      0,
+      32,
+      2,
+      2
+    ],
+    [
+      10,
+      3,
+      0,
+      34,
+      3
+    ],
+    [
+      0,
+      2,
+      2,
+      11,
+      27
+    ]
+  ],
+  "classification_report": {
+    "forklift_violation": {
+      "precision": 0.6111111111111112,
+      "recall": 0.7096774193548387,
+      "f1-score": 0.6567164179104478,
+      "support": 31.0
+    },
+    "improper_stacking": {
+      "precision": 0.5454545454545454,
+      "recall": 0.2857142857142857,
+      "f1-score": 0.375,
+      "support": 21.0
+    },
+    "obstacle": {
+      "precision": 0.8421052631578947,
+      "recall": 0.8,
+      "f1-score": 0.8205128205128205,
+      "support": 40.0
+    },
+    "safe": {
+      "precision": 0.5230769230769231,
+      "recall": 0.68,
+      "f1-score": 0.591304347826087,
+      "support": 50.0
+    },
+    "spill": {
+      "precision": 0.7941176470588235,
+      "recall": 0.6428571428571429,
+      "f1-score": 0.7105263157894737,
+      "support": 42.0
+    },
+    "accuracy": 0.657608695652174,
+    "macro avg": {
+      "precision": 0.6631730979718595,
+      "recall": 0.6236497695852534,
+      "f1-score": 0.6308119804077658,
+      "support": 184.0
+    },
+    "weighted avg": {
+      "precision": 0.6716847160631655,
+      "recall": 0.657608695652174,
+      "f1-score": 0.6546795892945595,
+      "support": 184.0
+    }
+  },
+  "baseline": {
+    "class": "safe",
+    "accuracy": 0.2717391304347826,
+    "f1_macro": 0.08547008547008547
+  },
+  "loss_history": [
+    {
+      "epoch": 1,
+      "train": 1.4624431714978825,
+      "val": 1.30948007106781
+    },
+    {
+      "epoch": 2,
+      "train": 1.231749278573236,
+      "val": 1.2326676845550537
+    },
+    {
+      "epoch": 3,
+      "train": 1.1273894764713406,
+      "val": 1.1530272960662842
+    },
+    {
+      "epoch": 4,
+      "train": 1.0658154340134454,
+      "val": 1.0963129997253418
+    },
+    {
+      "epoch": 5,
+      "train": 1.015390713190295,
+      "val": 1.0865782499313354
+    },
+    {
+      "epoch": 6,
+      "train": 0.9652202364915016,
+      "val": 1.0232762098312378
+    },
+    {
+      "epoch": 7,
+      "train": 0.9190786368248799,
+      "val": 0.9959222078323364
+    },
+    {
+      "epoch": 8,
+      "train": 0.873824968575612,
+      "val": 0.9896565675735474
+    },
+    {
+      "epoch": 9,
+      "train": 0.8497015758068701,
+      "val": 0.9505572319030762
+    },
+    {
+      "epoch": 10,
+      "train": 0.823787242481389,
+      "val": 0.9424240589141846
+    },
+    {
+      "epoch": 11,
+      "train": 0.8036058277813429,
+      "val": 0.9482446908950806
+    },
+    {
+      "epoch": 12,
+      "train": 0.7702771347412949,
+      "val": 0.899956226348877
+    },
+    {
+      "epoch": 13,
+      "train": 0.7505314602065332,
+      "val": 0.8897663950920105
+    },
+    {
+      "epoch": 14,
+      "train": 0.7133525204412716,
+      "val": 0.9024752974510193
+    },
+    {
+      "epoch": 15,
+      "train": 0.6997836506653488,
+      "val": 0.8576838374137878
+    },
+    {
+      "epoch": 16,
+      "train": 0.6735655421653564,
+      "val": 0.860644519329071
+    },
+    {
+      "epoch": 17,
+      "train": 0.6560769279797872,
+      "val": 0.8471373319625854
+    },
+    {
+      "epoch": 18,
+      "train": 0.6567610748035392,
+      "val": 0.840907096862793
+    },
+    {
+      "epoch": 19,
+      "train": 0.6200598788630102,
+      "val": 0.8293759822845459
+    },
+    {
+      "epoch": 20,
+      "train": 0.6151089946838588,
+      "val": 0.8196050524711609
+    }
+  ],
+  "limitation": "Evaluación de escenas sintéticas agrupadas por fotograma, sin validación en una planta."
+}

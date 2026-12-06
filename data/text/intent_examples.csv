@@ -1,0 +1,141 @@
+text,intent,source
+Hola,saludo,sintetico_manual
+Buenas tardes,saludo,sintetico_manual
+Buenos días,saludo,sintetico_manual
+Buenas noches,saludo,sintetico_manual
+Saludos,saludo,sintetico_manual
+Hola buen día,saludo,sintetico_manual
+Qué tal,saludo,sintetico_manual
+Buenas,saludo,sintetico_manual
+Hola asistente,saludo,sintetico_manual
+Un saludo,saludo,sintetico_manual
+Hola qué tal,saludo,sintetico_manual
+Buenos dias equipo,saludo,sintetico_manual
+Buenas tardes chatbot,saludo,sintetico_manual
+Hola de nuevo,saludo,sintetico_manual
+Hey hola,saludo,sintetico_manual
+Saludos a todos,saludo,sintetico_manual
+Muy buenas,saludo,sintetico_manual
+Buen día,saludo,sintetico_manual
+Qué tal asistente,saludo,sintetico_manual
+Hola necesito orientación,saludo,sintetico_manual
+Ayuda,ayuda,sintetico_manual
+Necesito ayuda,ayuda,sintetico_manual
+Qué puedes hacer,ayuda,sintetico_manual
+Muéstrame las opciones,ayuda,sintetico_manual
+Dime tus funciones,ayuda,sintetico_manual
+Qué consultas aceptas,ayuda,sintetico_manual
+Explícame cómo utilizar el asistente,ayuda,sintetico_manual
+Cuáles son las opciones,ayuda,sintetico_manual
+Necesito orientación para usar esto,ayuda,sintetico_manual
+Qué información me das,ayuda,sintetico_manual
+Lista de consultas disponibles,ayuda,sintetico_manual
+Cómo funciona el bot,ayuda,sintetico_manual
+En qué me puedes apoyar,ayuda,sintetico_manual
+Quiero conocer las funciones,ayuda,sintetico_manual
+No sé qué preguntar,ayuda,sintetico_manual
+Enséñame las opciones,ayuda,sintetico_manual
+Qué servicios tienes,ayuda,sintetico_manual
+Dime qué puedo consultar,ayuda,sintetico_manual
+Necesito ejemplos de consultas,ayuda,sintetico_manual
+Muéstrame los comandos,ayuda,sintetico_manual
+Eventos en Cruce C,consultar_eventos,sintetico_manual
+Cuántos registros hay en Cruce C,consultar_eventos,sintetico_manual
+Quiero consultar incidentes en Andén A,consultar_eventos,sintetico_manual
+Dime el número de eventos de Pasillo B,consultar_eventos,sintetico_manual
+Revisa el conteo en Cruce C,consultar_eventos,sintetico_manual
+Hay near miss en Andén A,consultar_eventos,sintetico_manual
+Consulta los eventos de Cruce C,consultar_eventos,sintetico_manual
+Muéstrame cuántos casos hay en Pasillo B,consultar_eventos,sintetico_manual
+Número de incidentes del cruce C,consultar_eventos,sintetico_manual
+Cuántos reportes tiene Andén A,consultar_eventos,sintetico_manual
+Quisiera ver eventos por zona Cruce C,consultar_eventos,sintetico_manual
+Verificar cantidad de registros en Pasillo B,consultar_eventos,sintetico_manual
+En el andén A qué casos hay,consultar_eventos,sintetico_manual
+Necesito un conteo de eventos,consultar_eventos,sintetico_manual
+Busco incidentes de la zona Cruce C,consultar_eventos,sintetico_manual
+Reporte de eventos en Andén A,consultar_eventos,sintetico_manual
+Qué registros existen en Pasillo B,consultar_eventos,sintetico_manual
+Tienes incidentes en Cruce C,consultar_eventos,sintetico_manual
+Dime cuántos eventos se registraron,consultar_eventos,sintetico_manual
+Consulta near-miss en Cruce C,consultar_eventos,sintetico_manual
+Estado NM-001,consultar_estado,sintetico_manual
+Cuál es el estado de NM-002,consultar_estado,sintetico_manual
+Consulta el estatus NM-003,consultar_estado,sintetico_manual
+Necesito saber si NM-004 está cerrado,consultar_estado,sintetico_manual
+Verifica el caso NM-001,consultar_estado,sintetico_manual
+Qué pasó con el registro NM-002,consultar_estado,sintetico_manual
+Revisa el estado del incidente NM-003,consultar_estado,sintetico_manual
+Dime cómo sigue NM-004,consultar_estado,sintetico_manual
+Estatus del registro NM-001,consultar_estado,sintetico_manual
+En qué situación está NM-002,consultar_estado,sintetico_manual
+Consulto el caso NM-003,consultar_estado,sintetico_manual
+Necesito revisar el expediente NM-004,consultar_estado,sintetico_manual
+Cuál es la situación del caso NM-001,consultar_estado,sintetico_manual
+Ver estado del identificador NM-002,consultar_estado,sintetico_manual
+Por favor busca NM-003,consultar_estado,sintetico_manual
+El caso NM-004 está abierto,consultar_estado,sintetico_manual
+Seguimiento del registro NM-001,consultar_estado,sintetico_manual
+Confirma estatus de NM-002,consultar_estado,sintetico_manual
+Deseo revisar el avance NM-003,consultar_estado,sintetico_manual
+Busco el identificador NM-004,consultar_estado,sintetico_manual
+Guía de Cruce C,consultar_procedimiento,sintetico_manual
+Cuál es el procedimiento de Cruce C,consultar_procedimiento,sintetico_manual
+Busca la guía de Andén A,consultar_procedimiento,sintetico_manual
+Consultar procedimiento en Pasillo B,consultar_procedimiento,sintetico_manual
+Necesito las instrucciones del Cruce C,consultar_procedimiento,sintetico_manual
+Muéstrame guía para Andén A,consultar_procedimiento,sintetico_manual
+Existe una orientación para Pasillo B,consultar_procedimiento,sintetico_manual
+Dónde está la guía de Cruce C,consultar_procedimiento,sintetico_manual
+Quiero consultar el procedimiento de Andén A,consultar_procedimiento,sintetico_manual
+Revisar recomendaciones del Pasillo B,consultar_procedimiento,sintetico_manual
+Hay guía disponible para Cruce C,consultar_procedimiento,sintetico_manual
+Ver la guía para el andén A,consultar_procedimiento,sintetico_manual
+Dime el procedimiento en Cruce C,consultar_procedimiento,sintetico_manual
+Orientación documentada para Pasillo B,consultar_procedimiento,sintetico_manual
+Qué guía aplica en Cruce C,consultar_procedimiento,sintetico_manual
+Indicaciones para el andén A,consultar_procedimiento,sintetico_manual
+Necesito el procedimiento del pasillo B,consultar_procedimiento,sintetico_manual
+Busca el instructivo para Cruce C,consultar_procedimiento,sintetico_manual
+Tienen una guía del Cruce C,consultar_procedimiento,sintetico_manual
+Consultar instrucciones de zona Andén A,consultar_procedimiento,sintetico_manual
+Adiós,despedida,sintetico_manual
+Hasta luego,despedida,sintetico_manual
+Nos vemos,despedida,sintetico_manual
+Terminar conversación,despedida,sintetico_manual
+Quiero salir,despedida,sintetico_manual
+Hasta pronto,despedida,sintetico_manual
+Gracias adiós,despedida,sintetico_manual
+Me despido,despedida,sintetico_manual
+Chao,despedida,sintetico_manual
+Hasta mañana,despedida,sintetico_manual
+Eso es todo gracias,despedida,sintetico_manual
+Ya terminé,despedida,sintetico_manual
+Cerrar consulta,despedida,sintetico_manual
+Finalizar sesión,despedida,sintetico_manual
+Muchas gracias hasta luego,despedida,sintetico_manual
+Nos vemos después,despedida,sintetico_manual
+Me retiro,despedida,sintetico_manual
+Adios asistente,despedida,sintetico_manual
+Hasta la próxima,despedida,sintetico_manual
+Quiero finalizar,despedida,sintetico_manual
+Puedes enviar alertas,alcance,sintetico_manual
+Conectas cámaras,alcance,sintetico_manual
+Se puede registrar un evento,alcance,sintetico_manual
+Tienes un modelo LLM,alcance,sintetico_manual
+Puedes detectar un peligro,alcance,sintetico_manual
+Guarda nuevos registros,alcance,sintetico_manual
+Puedes activar alarmas,alcance,sintetico_manual
+Haces seguimiento con cámaras,alcance,sintetico_manual
+Puedes automatizar reportes,alcance,sintetico_manual
+Se pueden agregar incidentes,alcance,sintetico_manual
+Funcionas con alertas en tiempo real,alcance,sintetico_manual
+Evalúas riesgos reales,alcance,sintetico_manual
+Qué cosas no puedes hacer,alcance,sintetico_manual
+Tienes visión artificial activa,alcance,sintetico_manual
+Puedes registrar una observación,alcance,sintetico_manual
+Monitoreas toda la planta,alcance,sintetico_manual
+Puedes clasificar imágenes,alcance,sintetico_manual
+Generas notificaciones de incidentes,alcance,sintetico_manual
+Puedes conectar sensores,alcance,sintetico_manual
+Me ayudas a emitir una alerta,alcance,sintetico_manual

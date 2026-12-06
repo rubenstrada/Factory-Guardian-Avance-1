@@ -1,0 +1,71 @@
+"""Coordina reglas, intención aprendida e inferencia visual."""
+import logging
+from pathlib import Path
+
+from .bot import FactoryGuardianBot, tokenize
+from .nlp_model import classify_intent, load_pipeline
+from .vision import VisionClassifier, decode_image
+
+ROOT = Path(__file__).resolve().parents[2]
+logger = logging.getLogger(__name__)
+
+
+class HybridAgent:
+    def __init__(self, intent_path=None, vision_path=None):
+        self.bot = FactoryGuardianBot()
+        intent_path = Path(intent_path) if intent_path else ROOT / "models/intent_svm.joblib"
+        vision_path = Path(vision_path) if vision_path else ROOT / "models/vision_efficientnet.pth"
+        self.nlp = self._load(intent_path, load_pipeline, "nlp")
+        self.vision = self._load(vision_path, VisionClassifier, "vision")
+
+    @staticmethod
+    def _load(path, loader, component):
+        if not path.is_file():
+            logger.warning("model_unavailable component=%s reason=missing", component)
+            return None
+        try:
+            return loader(path)
+        except Exception:
+            logger.exception("model_unavailable component=%s reason=load_failure", component)
+            return None
+
+    def _answer_text(self, text):
+        if not text.strip():
+            return {"intent": "sin_texto", "reply": "Se recibió una solicitud visual.",
+                    "source": "validacion", "ml_intent": None}
+        reply = self.bot.respond(text)
+        learned = classify_intent(self.nlp, text) if self.nlp is not None else None
+        source = "reglas"
+        if reply.intent == "no_reconocida":
+            source = "fallback"
+            prefixes = {"consultar_eventos": "Eventos en", "consultar_procedimiento": "Guía de"}
+            if learned in prefixes:
+                zone = self.bot._zone(tokenize(text))
+                if zone:
+                    reply = self.bot.respond(f"{prefixes[learned]} {zone}")
+                    source = "ml_con_validacion_de_entidad"
+        return {"intent": reply.intent, "reply": reply.text, "source": source, "ml_intent": learned}
+
+    def analyze(self, text="", image_bytes=None):
+        result = {
+            "text": self._answer_text(text), "image": None,
+            "agent": "hibrido_controlado",
+            "safety": "Demostración académica con datos ficticios y escenas sintéticas.",
+        }
+        if image_bytes is None:
+            return result
+        try:
+            image = decode_image(image_bytes)
+        except ValueError as exc:
+            result["image"] = {"status": "error", "message": str(exc)}
+            return result
+        if self.vision is None:
+            result["image"] = {"status": "unavailable", "message": "Clasificador visual pendiente de disponibilidad."}
+            return result
+
+        result["image"] = {"status": "ok", **self.vision.predict(image)}
+        category = result["image"]["label_es"]
+        result["summary"] = f"Categoría visual estimada: {category}."
+        if text.strip():
+            result["summary"] = f"{result['text']['reply']} {result['summary']}"
+        return result

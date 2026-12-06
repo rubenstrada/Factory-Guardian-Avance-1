@@ -1,0 +1,161 @@
+{
+  "created_at_utc": "2026-12-06T04:16:38.469361+00:00",
+  "data_sha256": "ff9852d4a35c9af4060bc67fddc6945138b3d618c8da6a0bbf272aa6dff81bd6",
+  "dataset_source_values": [
+    "sintetico_manual"
+  ],
+  "dataset_size": 140,
+  "scikit_learn": "1.9.1",
+  "exact_text_overlap": 0,
+  "test_signatures_in_train": 0,
+  "baseline": {
+    "accuracy": 0.14285714285714285,
+    "f1_macro": 0.03571428571428571
+  },
+  "train_size": 105,
+  "test_size": 35,
+  "split": "estratificado aleatorio, random_state=42; sin conjunto externo",
+  "labels": [
+    "alcance",
+    "ayuda",
+    "consultar_estado",
+    "consultar_eventos",
+    "consultar_procedimiento",
+    "despedida",
+    "saludo"
+  ],
+  "class_counts": {
+    "saludo": 20,
+    "ayuda": 20,
+    "consultar_eventos": 20,
+    "consultar_estado": 20,
+    "consultar_procedimiento": 20,
+    "despedida": 20,
+    "alcance": 20
+  },
+  "accuracy": 0.7428571428571429,
+  "f1_macro": 0.745165945165945,
+  "classification_report": {
+    "alcance": {
+      "precision": 0.6,
+      "recall": 0.6,
+      "f1-score": 0.6,
+      "support": 5.0
+    },
+    "ayuda": {
+      "precision": 0.4,
+      "recall": 0.4,
+      "f1-score": 0.4,
+      "support": 5.0
+    },
+    "consultar_estado": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 5.0
+    },
+    "consultar_eventos": {
+      "precision": 0.8,
+      "recall": 0.8,
+      "f1-score": 0.8,
+      "support": 5.0
+    },
+    "consultar_procedimiento": {
+      "precision": 0.6666666666666666,
+      "recall": 0.8,
+      "f1-score": 0.7272727272727273,
+      "support": 5.0
+    },
+    "despedida": {
+      "precision": 0.8,
+      "recall": 0.8,
+      "f1-score": 0.8,
+      "support": 5.0
+    },
+    "saludo": {
+      "precision": 1.0,
+      "recall": 0.8,
+      "f1-score": 0.8888888888888888,
+      "support": 5.0
+    },
+    "accuracy": 0.7428571428571429,
+    "macro avg": {
+      "precision": 0.7523809523809524,
+      "recall": 0.7428571428571428,
+      "f1-score": 0.745165945165945,
+      "support": 35.0
+    },
+    "weighted avg": {
+      "precision": 0.7523809523809524,
+      "recall": 0.7428571428571429,
+      "f1-score": 0.7451659451659453,
+      "support": 35.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      3,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      2,
+      2,
+      0,
+      0,
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      5,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      4,
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      1,
+      4,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      0,
+      0,
+      0,
+      4,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      4
+    ]
+  ],
+  "limitation": "Dataset de autoría sintética y partición de frases similares: resultados no generalizables a usuarios reales."
+}

@@ -1,0 +1,206 @@
+{
+  "base_url": "http://127.0.0.1:5000",
+  "environment": "local",
+  "totals": {
+    "cases": 12,
+    "passed": 12,
+    "failed": 0
+  },
+  "median_success_ms": 4.8,
+  "results": [
+    {
+      "case": "Modelos disponibles",
+      "status": 200,
+      "latency_ms": 5.8,
+      "request_id": "7339cda713cd49c48efcc964e2fca74b",
+      "response": {
+        "nlp_trained": true,
+        "status": "ok",
+        "vision_trained": true
+      }
+    },
+    {
+      "case": "Texto con consulta de estado",
+      "status": 200,
+      "latency_ms": 26.5,
+      "request_id": "0fb2afa7b0fb4ad19f3d846e3e3f66bc",
+      "response": {
+        "agent": "hibrido_controlado",
+        "image": null,
+        "safety": "Demostración académica con datos ficticios y escenas sintéticas.",
+        "text": {
+          "intent": "consultar_estado",
+          "ml_intent": "consultar_estado",
+          "reply": "NM-001: Abierto. Zona: Cruce C.",
+          "source": "reglas"
+        }
+      }
+    },
+    {
+      "case": "Imagen sintética etiquetada",
+      "status": 200,
+      "latency_ms": 52.1,
+      "request_id": "a64247150e1441d3bd9415234cef7249",
+      "response": {
+        "agent": "hibrido_controlado",
+        "image": {
+          "label": "forklift_violation",
+          "label_es": "Operación de montacargas fuera de norma",
+          "probability_uncalibrated": 0.3312,
+          "status": "ok",
+          "warning": "Estimación de una categoría visual. Toda decisión operativa requiere revisión humana."
+        },
+        "safety": "Demostración académica con datos ficticios y escenas sintéticas.",
+        "summary": "Categoría visual estimada: Operación de montacargas fuera de norma.",
+        "text": {
+          "intent": "sin_texto",
+          "ml_intent": null,
+          "reply": "Se recibió una solicitud visual.",
+          "source": "validacion"
+        }
+      }
+    },
+    {
+      "case": "Texto e imagen en la misma solicitud",
+      "status": 200,
+      "latency_ms": 31.5,
+      "request_id": "de33a493d50648f8ae67800b13c41d21",
+      "response": {
+        "agent": "hibrido_controlado",
+        "image": {
+          "label": "forklift_violation",
+          "label_es": "Operación de montacargas fuera de norma",
+          "probability_uncalibrated": 0.3312,
+          "status": "ok",
+          "warning": "Estimación de una categoría visual. Toda decisión operativa requiere revisión humana."
+        },
+        "safety": "Demostración académica con datos ficticios y escenas sintéticas.",
+        "summary": "Cruce C tiene 4 registros disponibles. Categoría visual estimada: Operación de montacargas fuera de norma.",
+        "text": {
+          "intent": "consultar_eventos",
+          "ml_intent": "consultar_eventos",
+          "reply": "Cruce C tiene 4 registros disponibles.",
+          "source": "reglas"
+        }
+      }
+    },
+    {
+      "case": "Solicitud vacía",
+      "status": 400,
+      "latency_ms": 13.3,
+      "request_id": "4d088821eeb24998bcb23ab8ffbd866e",
+      "response": {
+        "error": "Escribe una consulta o adjunta una imagen."
+      }
+    },
+    {
+      "case": "Consulta superior al límite",
+      "status": 400,
+      "latency_ms": 2.2,
+      "request_id": "efdfd1c530fd4ce6a040debdde857c40",
+      "response": {
+        "error": "Escribe una consulta de hasta 2,000 caracteres."
+      }
+    },
+    {
+      "case": "Archivo con tipo no permitido",
+      "status": 415,
+      "latency_ms": 2.8,
+      "request_id": "4ac6f6ac4fdb45fc8a2b109b5668962c",
+      "response": {
+        "error": "Solo se admiten JPEG, PNG o WebP."
+      }
+    },
+    {
+      "case": "Archivo con bytes inválidos",
+      "status": 422,
+      "latency_ms": 47.5,
+      "request_id": "92d96e6d567f457395eed6e3cecc94d3",
+      "response": {
+        "agent": "hibrido_controlado",
+        "image": {
+          "message": "Imagen inválida. Envía un JPEG, PNG o WebP válido.",
+          "status": "error"
+        },
+        "safety": "Demostración académica con datos ficticios y escenas sintéticas.",
+        "text": {
+          "intent": "sin_texto",
+          "ml_intent": null,
+          "reply": "Se recibió una solicitud visual.",
+          "source": "validacion"
+        }
+      }
+    },
+    {
+      "case": "Respuesta textual preservada con imagen inválida",
+      "status": 200,
+      "latency_ms": 3.8,
+      "request_id": "b835e3169156419789c2152dd0b42c73",
+      "response": {
+        "agent": "hibrido_controlado",
+        "image": {
+          "message": "Imagen inválida. Envía un JPEG, PNG o WebP válido.",
+          "status": "error"
+        },
+        "safety": "Demostración académica con datos ficticios y escenas sintéticas.",
+        "text": {
+          "intent": "consultar_estado",
+          "ml_intent": "consultar_estado",
+          "reply": "NM-001: Abierto. Zona: Cruce C.",
+          "source": "reglas"
+        }
+      }
+    },
+    {
+      "case": "Consulta incompleta",
+      "status": 200,
+      "latency_ms": 2.9,
+      "request_id": "0e402ce7260a485186f59ca3259a5b43",
+      "response": {
+        "agent": "hibrido_controlado",
+        "image": null,
+        "safety": "Demostración académica con datos ficticios y escenas sintéticas.",
+        "text": {
+          "intent": "consultar_eventos",
+          "ml_intent": "consultar_eventos",
+          "reply": "Escribe la consulta completa con una zona válida: Cruce C, Andén A, Pasillo B. La zona está ausente o no se reconoce. No conservo contexto entre mensajes.",
+          "source": "reglas"
+        }
+      }
+    },
+    {
+      "case": "Consulta fuera de vocabulario",
+      "status": 200,
+      "latency_ms": 2.5,
+      "request_id": "f9f51ef4214846258247545070ab4d01",
+      "response": {
+        "agent": "hibrido_controlado",
+        "image": null,
+        "safety": "Demostración académica con datos ficticios y escenas sintéticas.",
+        "text": {
+          "intent": "no_reconocida",
+          "ml_intent": null,
+          "reply": "No reconozco esa consulta. Escribe 'ayuda' y reformula la pregunta completa con la zona o el ID correspondiente.",
+          "source": "fallback"
+        }
+      }
+    },
+    {
+      "case": "Reformulación con SVM y zona validada",
+      "status": 200,
+      "latency_ms": 3.0,
+      "request_id": "fabd340a279d46478a03ab67e15bac39",
+      "response": {
+        "agent": "hibrido_controlado",
+        "image": null,
+        "safety": "Demostración académica con datos ficticios y escenas sintéticas.",
+        "text": {
+          "intent": "consultar_eventos",
+          "ml_intent": "consultar_eventos",
+          "reply": "Cruce C tiene 4 registros disponibles.",
+          "source": "ml_con_validacion_de_entidad"
+        }
+      }
+    }
+  ]
+}

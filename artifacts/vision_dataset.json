@@ -1,0 +1,71 @@
+{
+  "dataset": "Jsohal174/warehouse-safety-hazard-dataset",
+  "author": "Jaskirat Singh Sohal",
+  "license": "CC BY 4.0",
+  "synthetic": true,
+  "dataset_revision": "b23808ec287ad4aa377f661f9cbda840e76865e1",
+  "parquet_revision": "8841219b9ce77e24ba5ebd8c364ce2738dd8ee85",
+  "parquet_sha256": {
+    "train": "3ebab5ec39f37a7b47fa7e04ef515c46a928f3dc4ea30a4d85c9ebb3bbb38588",
+    "test": "b714c08652e6e93ec2fabb994b64b7d21edb4bcbc4afb383e287eff83c39eefd"
+  },
+  "source_counts": {
+    "train": {
+      "spill": 170,
+      "obstacle": 160,
+      "forklift_violation": 108,
+      "safe": 205,
+      "improper_stacking": 84
+    },
+    "test": {
+      "spill": 43,
+      "obstacle": 44,
+      "forklift_violation": 30,
+      "safe": 48,
+      "improper_stacking": 21
+    }
+  },
+  "source_overlap_frames": 104,
+  "exact_duplicate_images_removed": 2,
+  "ambiguous_hashes_excluded": [
+    "de76dc1a3b7e75367f7e01224a19833bb66205541519c6f824ec888856b8527d"
+  ],
+  "split_method": "StratifiedGroupKFold, primer fold exterior y primer fold interior; source_frame como grupo",
+  "seed": 42,
+  "splits": {
+    "train": {
+      "images": 582,
+      "frames": 118,
+      "classes": {
+        "forklift_violation": 86,
+        "obstacle": 131,
+        "safe": 161,
+        "spill": 137,
+        "improper_stacking": 67
+      }
+    },
+    "val": {
+      "images": 145,
+      "frames": 29,
+      "classes": {
+        "safe": 40,
+        "obstacle": 33,
+        "spill": 34,
+        "forklift_violation": 21,
+        "improper_stacking": 17
+      }
+    },
+    "test": {
+      "images": 184,
+      "frames": 35,
+      "classes": {
+        "spill": 42,
+        "forklift_violation": 31,
+        "safe": 50,
+        "improper_stacking": 21,
+        "obstacle": 40
+      }
+    }
+  },
+  "manifest_sha256": "40c3aa43d5e8dbaa774d53601e1d2ba9e4a8482c8dfff33ddb3e948ef9f4cca9"
+}

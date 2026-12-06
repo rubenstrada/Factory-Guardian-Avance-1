@@ -1,0 +1,2 @@
+-e .[vision]
+pyarrow>=18,<27
