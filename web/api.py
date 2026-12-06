@@ -1,25 +1,22 @@
 """API REST Flask de inferencia para Factory Guardian."""
 import logging
-import os
 import time
-from pathlib import Path
 from threading import BoundedSemaphore
 from uuid import uuid4
 
 from flask import Flask, g, jsonify, request
 
 from factory_guardian.agent import HybridAgent
-from factory_guardian.video import MAX_VIDEO_BYTES, ClipAnalyzer, GroundingDetector
+from factory_guardian.video import MAX_VIDEO_BYTES, ClipAnalyzer, GroundingDetector, video_model_path
 from factory_guardian.vision import MAX_IMAGE_BYTES
 
 IMAGE_TYPES = {"image/jpeg", "image/png", "image/webp"}
 VIDEO_TYPES = {"video/mp4", "application/mp4"}
 DEFAULT_VIDEO = object()
-ROOT = Path(__file__).resolve().parents[1]
 
 
 def load_video(app):
-    weights = Path(os.environ.get("FACTORY_GUARDIAN_VIDEO_MODEL", ROOT / ".cache/models/grounding-dino-tiny"))
+    weights = video_model_path()
     if not (weights / "model.safetensors").is_file():
         return None
     try:

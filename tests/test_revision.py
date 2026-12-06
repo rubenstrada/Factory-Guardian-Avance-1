@@ -65,3 +65,15 @@ def test_overlapping_pairs_become_one_review_interval():
     assert len(intervals) == 1
     assert intervals[0]["pair_runs"] == 2
     assert intervals[0]["last_seen_s"] == 1.
+
+
+def test_public_base_does_not_offer_unconfigured_video(tmp_path, monkeypatch):
+    from pathlib import Path
+    from streamlit.testing.v1 import AppTest
+
+    monkeypatch.delenv("FACTORY_GUARDIAN_API_URL", raising=False)
+    monkeypatch.setenv("FACTORY_GUARDIAN_VIDEO_MODEL", str(tmp_path / "missing"))
+    app = AppTest.from_file(str(Path(__file__).resolve().parents[1] / "streamlit_app.py")).run()
+    assert not app.exception
+    assert not app.radio
+    assert app.button[0].label == "Analizar"

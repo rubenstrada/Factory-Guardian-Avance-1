@@ -4,6 +4,8 @@ Asistente en español para consultar antecedentes ficticios sobre interacciones 
 
 El trabajo parte del [Avance 1](docs/reporte.md). El chatbot NLTK, la base JSON, el notebook, la terminal y sus pruebas siguen disponibles. El Avance 2 incorpora TF-IDF, SVM y EfficientNet-B0. La aplicación final coordina los módulos mediante un agente híbrido que se utiliza desde Streamlit y una API REST Flask.
 
+[Abrir Factory Guardian en Streamlit Community Cloud](https://factory-guardian-rubenstrada.streamlit.app/). La versión pública incluye consultas y clasificación de imágenes. El modo de video aparece cuando su detector está disponible en el backend.
+
 ## Ejecutar
 
 Usa Python 3.12 para reproducir el entorno de evaluación y despliegue.

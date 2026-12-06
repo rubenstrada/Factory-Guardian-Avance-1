@@ -1,5 +1,6 @@
 """Interfaz de consultas y clasificación de imágenes para Factory Guardian."""
 from base64 import b64decode
+from importlib.util import find_spec
 import json
 import os
 from pathlib import Path
@@ -181,10 +182,36 @@ def clip_workspace():
         show_clip(content, result)
 
 
+@st.cache_data(ttl=30, show_spinner=False)
+def remote_video_available(backend):
+    try:
+        response = requests.get(f"{backend.rstrip('/')}/health", timeout=5)
+        response.raise_for_status()
+        return response.json().get("video_available") is True
+    except (requests.RequestException, ValueError):
+        return False
+
+
+def video_available():
+    backend = os.environ.get("FACTORY_GUARDIAN_API_URL")
+    if backend:
+        return remote_video_available(backend)
+
+    from factory_guardian.video import video_model_path
+
+    return (
+        (video_model_path() / "model.safetensors").is_file()
+        and find_spec("av") is not None
+        and find_spec("transformers") is not None
+    )
+
+
 def main():
     st.set_page_config(page_title="Factory Guardian", page_icon="FG", layout="centered")
     st.title("Factory Guardian")
-    workspace = st.radio("Recorrido", ["Consulta e imagen", "Revisión de video"], horizontal=True)
+    workspace = "Consulta e imagen"
+    if video_available():
+        workspace = st.radio("Recorrido", ["Consulta e imagen", "Revisión de video"], horizontal=True)
     if workspace == "Consulta e imagen":
         image_workspace()
     else:

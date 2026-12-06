@@ -4,6 +4,7 @@ from dataclasses import dataclass
 from hashlib import file_digest
 from io import BytesIO
 from math import hypot, isfinite
+import os
 from pathlib import Path
 
 from PIL import Image, ImageDraw
@@ -19,6 +20,11 @@ APPROACH_WIDTHS = 0.15
 MODEL_ID = "IDEA-Research/grounding-dino-tiny"
 MODEL_REVISION = "a2bb814dd30d776dcf7e30523b00659f4f141c71"
 MODEL_SHA256 = "1a2412ef99bd74bcd3c2a246fa1e48581f8889a1300c9051974741314fc042f3"
+
+def video_model_path() -> Path:
+    root = Path(__file__).resolve().parents[2]
+    return Path(os.environ.get("FACTORY_GUARDIAN_VIDEO_MODEL", root / ".cache/models/grounding-dino-tiny"))
+
 
 Box = tuple[float, float, float, float]
 
