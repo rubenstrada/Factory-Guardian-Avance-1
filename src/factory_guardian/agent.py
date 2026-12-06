@@ -36,14 +36,21 @@ class HybridAgent:
         reply = self.bot.respond(text)
         learned = classify_intent(self.nlp, text) if self.nlp is not None else None
         source = "reglas"
+        prefixes = {"consultar_eventos": "Eventos en", "consultar_procedimiento": "Guía de"}
+        intended = learned if reply.intent == "no_reconocida" else reply.intent
+        zones = self.bot.matching_zones(tokenize(text)) if intended in prefixes else ()
+        if len(zones) > 1:
+            return {
+                "intent": "zona_ambigua",
+                "reply": f"Encontré estas zonas: {', '.join(zones)}. Escribe cuál quieres consultar primero.",
+                "source": "validacion",
+                "ml_intent": learned,
+            }
         if reply.intent == "no_reconocida":
             source = "fallback"
-            prefixes = {"consultar_eventos": "Eventos en", "consultar_procedimiento": "Guía de"}
-            if learned in prefixes:
-                zone = self.bot._zone(tokenize(text))
-                if zone:
-                    reply = self.bot.respond(f"{prefixes[learned]} {zone}")
-                    source = "ml_con_validacion_de_entidad"
+            if zones:
+                reply = self.bot.respond(f"{prefixes[learned]} {zones[0]}")
+                source = "ml_con_validacion_de_entidad"
         return {"intent": reply.intent, "reply": reply.text, "source": source, "ml_intent": learned}
 
     def analyze(self, text="", image_bytes=None):
@@ -64,6 +71,8 @@ class HybridAgent:
             return result
 
         result["image"] = {"status": "ok", **self.vision.predict(image)}
+        if result["image"]["label"] == "safe":
+            result["image"]["warning"] = "Se requiere revisión de la escena. Esta categoría no confirma condiciones de seguridad."
         category = result["image"]["label_es"]
         result["summary"] = f"Categoría visual estimada: {category}."
         if text.strip():

@@ -27,7 +27,10 @@ def decode_image(image_bytes):
         with Image.open(BytesIO(image_bytes), formats=sorted(FORMATS)) as image:
             if image.width * image.height > MAX_PIXELS:
                 raise ValueError("La imagen supera 20 megapíxeles.")
-            return ImageOps.exif_transpose(image).convert("RGB")
+            rgb = ImageOps.exif_transpose(image).convert("RGB")
+            if all(high - low <= 2 for low, high in rgb.resize((64, 64)).getextrema()):
+                raise ValueError("Imagen no evaluable: la escena se ve uniforme.")
+            return rgb
     except (OSError, Image.DecompressionBombError) as exc:
         raise ValueError("Imagen inválida. Envía un JPEG, PNG o WebP válido.") from exc
 

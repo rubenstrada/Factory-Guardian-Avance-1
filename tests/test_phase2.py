@@ -43,7 +43,9 @@ def test_agent_fallback_without_vision_model():
     agent = HybridAgent(intent_path=ROOT / "models/nonexistent.joblib",
                         vision_path=ROOT / "models/nonexistent.pth")
     sample = BytesIO()
-    Image.new("RGB", (8, 8)).save(sample, format="PNG")
+    image = Image.new("RGB", (8, 8))
+    image.putpixel((3, 3), (255, 200, 0))
+    image.save(sample, format="PNG")
     output = agent.analyze("Estado NM-001", image_bytes=sample.getvalue())
     assert output["text"]["intent"] == "consultar_estado"
     assert output["image"]["status"] == "unavailable"

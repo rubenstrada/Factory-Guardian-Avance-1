@@ -1,0 +1,10 @@
+{
+  "route": "Streamlit AppTest → HTTP local → Flask",
+  "clip_bytes": 409670,
+  "metrics": {
+    "Fotogramas": "10",
+    "Con personas": "10",
+    "Con montacargas": "10",
+    "Tramos sugeridos": "1"
+  }
+}

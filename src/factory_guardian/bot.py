@@ -43,10 +43,13 @@ class FactoryGuardianBot:
     def __init__(self, knowledge_path=None):
         self.knowledge = load_knowledge(knowledge_path)
 
-    def _zone(self, tokens):
+    def matching_zones(self, tokens):
         words = " " + " ".join(tokens) + " "
-        return next((zone for zone in self.knowledge["zones"]
-                     if " " + " ".join(tokenize(zone)) + " " in words), None)
+        return tuple(zone for zone in self.knowledge["zones"]
+                     if " " + " ".join(tokenize(zone)) + " " in words)
+
+    def _zone(self, tokens):
+        return next(iter(self.matching_zones(tokens)), None)
 
     def _ask_zone(self):
         return ("Escribe la consulta completa con una zona válida: "

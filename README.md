@@ -17,6 +17,18 @@ En la página, escribe `Estado NM-001`, adjunta un JPEG, PNG o WebP o marca **Us
 
 La terminal del Avance 1 sigue disponible con `python -m factory_guardian.cli`. Para ejecutar Flask en `127.0.0.1:5000` de forma independiente usa `python -m web.api`. Flask publica `GET /health` y `POST /api/v1/analyze`. El segundo recibe JSON con `message` o formulario con `message` e `image`.
 
+## Revisión de video
+
+Sube un MP4 de hasta 20 segundos o usa el clip de capacitación. La aplicación señala intervalos de proximidad aparente, con marcas de tiempo y fotogramas anotados. El seguimiento usa detección de personas y montacargas, y criterios geométricos en píxeles.
+
+```powershell
+python -m pip install -r requirements-video.txt
+python scripts/prepare_video_model.py
+python -m streamlit run streamlit_app.py
+```
+
+Para verificar el servicio por HTTP, ejecuta `python scripts/verify_video.py` con Flask activo. [Método, procedencia, verificación y límites](docs/revision_video.md).
+
 ## Repetir la evaluación
 
 ```powershell

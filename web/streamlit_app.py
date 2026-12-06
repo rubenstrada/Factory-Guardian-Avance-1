@@ -1,4 +1,6 @@
 """Interfaz de consultas y clasificación de imágenes para Factory Guardian."""
+from base64 import b64decode
+import json
 import os
 from pathlib import Path
 from threading import Thread
@@ -6,7 +8,9 @@ from threading import Thread
 import requests
 import streamlit as st
 
-SAMPLE = Path(__file__).resolve().parents[1] / "data/demo/escena_montacargas.jpg"
+DEMO = Path(__file__).resolve().parents[1] / "data/demo"
+SAMPLE = DEMO / "escena_montacargas.jpg"
+SAMPLE_CLIP = DEMO / "clip_montacargas.mp4"
 
 
 @st.cache_resource
@@ -38,6 +42,7 @@ def show_result(data):
             "reglas": "Consulta por reglas",
             "ml_con_validacion_de_entidad": "Clasificación de intención y zona validada",
             "fallback": "Solicitud de reformulación",
+            "validacion": "Consulta por confirmar",
         }
         st.caption(method.get(text["source"], text["source"]))
     if image is None:
@@ -48,12 +53,13 @@ def show_result(data):
         return
     st.write(image["label_es"])
     st.caption(f"Puntuación del modelo, sin calibrar: {image['probability_uncalibrated']:.1%}.")
-    st.caption(image["warning"])
+    if image["label"] == "safe":
+        st.warning(image["warning"])
+    else:
+        st.caption(image["warning"])
 
 
-def main():
-    st.set_page_config(page_title="Factory Guardian", page_icon="FG", layout="centered")
-    st.title("Factory Guardian")
+def image_workspace():
     st.caption("Consultas sobre registros de ejemplo y clasificación de escenas de almacén.")
     with st.form("analysis"):
         message = st.text_input("Consulta", placeholder="Estado NM-001", max_chars=2000)
@@ -90,9 +96,96 @@ def main():
             st.error(data["error"])
         else:
             show_result(data)
+            if files and data.get("image") and data["image"]["status"] == "ok":
+                st.image(files["image"][1], caption="Imagen analizada", width=480)
     except requests.Timeout:
         st.error("El análisis tardó demasiado. Intenta otra vez.")
     except requests.RequestException:
         st.error("El servicio de análisis no está disponible. Intenta otra vez.")
     except (TypeError, KeyError, ValueError):
         st.error("El servicio devolvió una respuesta inesperada.")
+
+
+def show_clip(clip, result):
+    st.video(clip, format="video/mp4")
+    frames, people, forklifts, intervals = st.columns(4)
+    frames.metric("Fotogramas", result["sampled_frames"])
+    people.metric("Con personas", result["people_frames"])
+    forklifts.metric("Con montacargas", result["forklift_frames"])
+    intervals.metric("Tramos sugeridos", result["interval_count"])
+    st.caption(result["warning"])
+
+    if not result["intervals"]:
+        st.info("El análisis no marcó tramos en los fotogramas muestreados. Puedes revisar el clip completo.")
+
+    labels = {"approach_in_image": "Acercamiento aparente", "close_in_image": "Proximidad aparente"}
+    report = {**result, "intervals": []}
+    for interval in result["intervals"]:
+        evidence = interval["evidence_time_s"]
+        title = f"{interval['start_s']:.2f}–{interval['last_seen_s']:.2f} s · {labels[interval['kind']]}"
+        with st.expander(title, expanded=len(result["intervals"]) == 1):
+            st.image(
+                b64decode(interval["jpeg_base64"]),
+                caption=f"Fotograma de referencia en {evidence:.2f} s", width="stretch",
+            )
+            st.caption(
+                f"Evidencia de referencia: {interval['samples']} fotogramas consecutivos. "
+                f"Coincidencias agrupadas en el tramo: {interval['pair_runs']}."
+            )
+        report["intervals"].append({k: v for k, v in interval.items() if k != "jpeg_base64"})
+    st.download_button(
+        "Descargar resultados", json.dumps(report, ensure_ascii=False, indent=2),
+        file_name="revision_factory_guardian.json", mime="application/json",
+    )
+
+
+def clip_workspace():
+    from factory_guardian.video import MAX_SECONDS, MAX_VIDEO_BYTES
+
+    st.caption("Revisa acercamientos aparentes entre personas y montacargas en un clip grabado.")
+    with st.form("clip"):
+        clip = st.file_uploader("Clip MP4", type=["mp4"], help=f"Hasta {MAX_SECONDS} segundos y 10 MiB.")
+        example = st.checkbox("Usar clip de capacitación", disabled=not SAMPLE_CLIP.is_file())
+        submitted = st.form_submit_button("Analizar clip", type="primary")
+    if submitted:
+        st.session_state.pop("video_review", None)
+        if (clip is not None) == example:
+            st.warning("Selecciona un archivo o el clip de capacitación.")
+            return
+        content = SAMPLE_CLIP.read_bytes() if example else clip.getvalue()
+        if len(content) > MAX_VIDEO_BYTES:
+            st.error("El clip supera 10 MiB.")
+            return
+        try:
+            with st.spinner("Examinando el clip…"):
+                response = requests.post(
+                    f"{api_url()}/api/v1/analyze-video",
+                    files={"video": ("clip.mp4", content, "video/mp4")}, timeout=(5, 150),
+                )
+                result = response.json()
+        except requests.Timeout:
+            st.error("El análisis excedió el tiempo disponible. Prueba con un clip más corto.")
+            return
+        except (requests.RequestException, ValueError):
+            st.error("El servicio de análisis de video no está disponible.")
+            return
+        if not response.ok:
+            st.error(result.get("error", "El servicio no pudo analizar el clip."))
+            return
+        st.session_state["video_review"] = (content, result, example)
+
+    if "video_review" in st.session_state:
+        content, result, example = st.session_state["video_review"]
+        if example:
+            st.caption("Escena de capacitación del Sgt. David Greeson, U.S. Army. Recorte para demostración.")
+        show_clip(content, result)
+
+
+def main():
+    st.set_page_config(page_title="Factory Guardian", page_icon="FG", layout="centered")
+    st.title("Factory Guardian")
+    workspace = st.radio("Recorrido", ["Consulta e imagen", "Revisión de video"], horizontal=True)
+    if workspace == "Consulta e imagen":
+        image_workspace()
+    else:
+        clip_workspace()

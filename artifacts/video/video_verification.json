@@ -1,0 +1,39 @@
+{
+  "date_utc": "2026-12-06T04:48:37.140792+00:00",
+  "scope": "Comprobación funcional con un clip de capacitación. Sin etiquetas de proximidad física.",
+  "model": "IDEA-Research/grounding-dino-tiny",
+  "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+  "request_id": "fbf6212cdc444ab5b3045fb2526ac06e",
+  "http_status": 200,
+  "http_seconds": 19.1,
+  "clip": "clip_montacargas.mp4",
+  "clip_sha256": "0c63c34cd5fd27fd428498309fe0c6111f3dc711a0d380f704213e62f1eee83c",
+  "malformed_http_status": 422,
+  "intervals_by_kind": {
+    "close_in_image": 1
+  },
+  "result": {
+    "duration_s": 4.97,
+    "forklift_frames": 10,
+    "interval_count": 1,
+    "intervals": [
+      {
+        "apparent_gap_widths": 0.564,
+        "evidence_time_s": 0.5,
+        "frame_index": 1,
+        "kind": "close_in_image",
+        "last_seen_s": 2.0,
+        "pair_runs": 3,
+        "samples": 5,
+        "start_s": 0.0,
+        "evidence_file": "video_fotograma_01.jpg"
+      }
+    ],
+    "model": "IDEA-Research/grounding-dino-tiny",
+    "people_frames": 10,
+    "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+    "sample_interval_s": 0.5,
+    "sampled_frames": 10,
+    "warning": "Proximidad aparente en imagen. Revisa el clip y el contexto antes de tomar decisiones."
+  }
+}

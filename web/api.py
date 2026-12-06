@@ -1,17 +1,36 @@
 """API REST Flask de inferencia para Factory Guardian."""
 import logging
+import os
 import time
+from pathlib import Path
+from threading import BoundedSemaphore
 from uuid import uuid4
 
 from flask import Flask, g, jsonify, request
 
 from factory_guardian.agent import HybridAgent
+from factory_guardian.video import MAX_VIDEO_BYTES, ClipAnalyzer, GroundingDetector
 from factory_guardian.vision import MAX_IMAGE_BYTES
 
 IMAGE_TYPES = {"image/jpeg", "image/png", "image/webp"}
+VIDEO_TYPES = {"video/mp4", "application/mp4"}
+DEFAULT_VIDEO = object()
+ROOT = Path(__file__).resolve().parents[1]
 
 
-def create_app(agent=None):
+def load_video(app):
+    weights = Path(os.environ.get("FACTORY_GUARDIAN_VIDEO_MODEL", ROOT / ".cache/models/grounding-dino-tiny"))
+    if not (weights / "model.safetensors").is_file():
+        return None
+    try:
+        import av  # Required before advertising availability.
+        return ClipAnalyzer(GroundingDetector(weights.resolve()))
+    except Exception:
+        app.logger.exception("model_unavailable component=video")
+        return None
+
+
+def create_app(agent=None, video_analyzer=DEFAULT_VIDEO):
     app = Flask(__name__)
     app.config.update(
         MAX_CONTENT_LENGTH=MAX_IMAGE_BYTES + 64 * 1024,
@@ -20,6 +39,9 @@ def create_app(agent=None):
     )
     app.logger.setLevel(logging.INFO)
     controller = agent if agent is not None else HybridAgent()
+    if video_analyzer is DEFAULT_VIDEO:
+        video_analyzer = load_video(app)
+    video_slot = BoundedSemaphore(1)
 
     @app.before_request
     def start_timer():
@@ -30,7 +52,7 @@ def create_app(agent=None):
     def record_request(response):
         duration = (time.perf_counter() - g.started) * 1000
         response.headers["X-Request-ID"] = g.request_id
-        if request.endpoint in {"health", "analyze"}:
+        if request.endpoint in {"health", "analyze", "analyze_video"}:
             app.logger.info("request=%s endpoint=%s http=%d ms=%.1f image=%s",
                             g.request_id, request.endpoint, response.status_code, duration,
                             g.get("image_status", "none"))
@@ -40,7 +62,8 @@ def create_app(agent=None):
     def health():
         nlp = controller.nlp is not None
         vision = controller.vision is not None
-        return jsonify(status="ok" if nlp and vision else "degraded", nlp_trained=nlp, vision_trained=vision)
+        return jsonify(status="ok" if nlp and vision else "degraded", nlp_trained=nlp,
+                       vision_trained=vision, video_available=video_analyzer is not None)
 
     @app.post("/api/v1/analyze")
     def analyze():
@@ -73,6 +96,30 @@ def create_app(agent=None):
             if not text.strip() and g.image_status in {"error", "unavailable"}:
                 return jsonify(result), 422 if g.image_status == "error" else 503
         return jsonify(result)
+
+    @app.post("/api/v1/analyze-video")
+    def analyze_video():
+        upload = request.files.get("video")
+        if upload is None:
+            return jsonify(error="Adjunta un clip MP4."), 400
+        if upload.mimetype not in VIDEO_TYPES:
+            return jsonify(error="El archivo debe ser un clip MP4."), 415
+        content = upload.read(MAX_VIDEO_BYTES + 1)
+        if len(content) > MAX_VIDEO_BYTES:
+            return jsonify(error="El clip supera 10 MiB."), 413
+        if video_analyzer is None:
+            return jsonify(error="El análisis de video no está disponible en esta instancia."), 503
+        if not video_slot.acquire(blocking=False):
+            return jsonify(error="Ya se está analizando un clip. Intenta nuevamente en unos segundos."), 429
+        try:
+            return jsonify(video_analyzer.analyze(content))
+        except ValueError as exc:
+            return jsonify(error=str(exc)), 422
+        except Exception:
+            app.logger.exception("Video inference failure request=%s", g.request_id)
+            return jsonify(error="No se pudo completar el análisis del clip."), 500
+        finally:
+            video_slot.release()
 
     @app.errorhandler(413)
     def too_large(_error):
