@@ -15,7 +15,9 @@ python -m pip install -r requirements.txt
 python -m streamlit run streamlit_app.py
 ```
 
-En la página, escribe `Estado NM-001`, adjunta un JPEG, PNG o WebP o marca **Usar escena de demostración**. La interfaz llama a Flask por HTTP. Si `FACTORY_GUARDIAN_API_URL` está definida, usa ese servicio. De lo contrario, inicia Flask en un puerto local del mismo host con Waitress.
+La **Vista general** reúne los conteos del catálogo, el registro por zona y una consulta rápida. En **Asistente IA**, prueba `Estado NM-001`. En **Inspección visual**, adjunta un JPEG, PNG o WebP o marca **Usar escena de demostración**. Las vistas de **Incidentes** y **Procedimientos** permiten filtrar el mismo catálogo que usa el asistente.
+
+La interfaz llama a Flask por HTTP. Si `FACTORY_GUARDIAN_API_URL` está definida, usa ese servicio. De lo contrario, inicia Flask en un puerto local del mismo host con Waitress.
 
 La terminal del Avance 1 sigue disponible con `python -m factory_guardian.cli`. Para ejecutar Flask en `127.0.0.1:5000` de forma independiente usa `python -m web.api`. Flask publica `GET /health` y `POST /api/v1/analyze`. El segundo recibe JSON con `message` o formulario con `message` e `image`.
 

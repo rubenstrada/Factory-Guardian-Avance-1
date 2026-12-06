@@ -5,4 +5,14 @@ maxUploadSize = 10
 gatherUsageStats = false
 
 [theme]
-primaryColor = "#0F766E"
+base = "light"
+primaryColor = "#183a5b"
+backgroundColor = "#f4f7fb"
+secondaryBackgroundColor = "#eaf0f7"
+textColor = "#122944"
+
+[theme.sidebar]
+backgroundColor = "#122944"
+secondaryBackgroundColor = "#1c3955"
+primaryColor = "#ecc373"
+textColor = "#eef4fa"

@@ -1,4 +1,4 @@
-"""Interfaz de consultas y clasificación de imágenes para Factory Guardian."""
+"""Interfaz web de Factory Guardian."""
 from base64 import b64decode
 from importlib.util import find_spec
 import json
@@ -9,6 +9,8 @@ from threading import Thread
 import requests
 import streamlit as st
 
+from factory_guardian.bot import load_knowledge
+from web.dashboard import guides_page, incidents_page, navigation, overview
 from web.youtube import youtube_reference
 
 DEMO = Path(__file__).resolve().parents[1] / "data/demo"
@@ -62,14 +64,16 @@ def show_result(data):
         st.caption(image["warning"])
 
 
-def image_workspace():
-    st.caption("Consultas sobre registros de ejemplo y clasificación de escenas de almacén.")
-    with st.form("analysis"):
-        message = st.text_input("Consulta", placeholder="Estado NM-001", max_chars=2000)
+def image_workspace(visual_first=False):
+    with st.form("analysis", width=720):
+        if not visual_first:
+            message = st.text_input("Consulta", placeholder="Estado NM-001", max_chars=2000)
         upload = st.file_uploader("Imagen", type=["jpg", "jpeg", "png", "webp"])
         use_sample = st.checkbox("Usar escena de demostración", disabled=not SAMPLE.is_file())
         if SAMPLE.is_file():
             st.caption("Escena sintética de Jaskirat Singh Sohal, CC BY 4.0.")
+        if visual_first:
+            message = st.text_input("Consulta (opcional)", placeholder="Estado NM-001", max_chars=2000)
         submitted = st.form_submit_button("Analizar", type="primary")
     if not submitted:
         return
@@ -88,6 +92,15 @@ def image_workspace():
         files = {"image": (upload.name, upload.getvalue(), upload.type)}
     elif use_sample:
         files = {"image": (SAMPLE.name, SAMPLE.read_bytes(), "image/jpeg")}
+
+    data = analyze(message, files)
+    if data is not None:
+        show_result(data)
+        if files and data["image"] and data["image"]["status"] == "ok":
+            st.image(files["image"][1], caption="Imagen analizada", width=480)
+
+
+def analyze(message, files=None):
     try:
         with st.spinner("Procesando la solicitud…"):
             response = requests.post(
@@ -95,18 +108,21 @@ def image_workspace():
                 files=files, timeout=(5, 30),
             )
             data = response.json()
-        if "error" in data:
-            st.error(data["error"])
-        else:
-            show_result(data)
-            if files and data.get("image") and data["image"]["status"] == "ok":
-                st.image(files["image"][1], caption="Imagen analizada", width=480)
+        if not isinstance(data, dict):
+            raise ValueError
+        if not response.ok:
+            st.error(data.get("error", "El servicio no pudo completar el análisis."))
+            return None
+        if not isinstance(data["text"]["reply"], str):
+            raise ValueError
+        return data
     except requests.Timeout:
         st.error("El análisis tardó demasiado. Intenta otra vez.")
     except requests.RequestException:
         st.error("El servicio de análisis no está disponible. Intenta otra vez.")
     except (TypeError, KeyError, ValueError):
         st.error("El servicio devolvió una respuesta inesperada.")
+    return None
 
 
 def show_clip(clip, result):
@@ -143,7 +159,6 @@ def show_clip(clip, result):
 
 
 def youtube_workspace():
-    st.subheader("Referencia de YouTube")
     with st.form("youtube_reference"):
         url = st.text_input("Enlace de YouTube", placeholder="https://youtu.be/…", max_chars=2048)
         first, last = st.columns(2)
@@ -232,19 +247,27 @@ def video_available():
 
 
 def main():
-    st.set_page_config(page_title="Factory Guardian", page_icon="FG", layout="centered")
-    st.title("Factory Guardian")
+    st.set_page_config(page_title="Factory Guardian", page_icon="🛡️", layout="wide",
+                       initial_sidebar_state="auto")
     can_analyze_video = video_available()
-    video_label = "Revisión de video" if can_analyze_video else "Referencia de YouTube"
-    workspace = st.radio("Recorrido", ["Consulta e imagen", video_label], horizontal=True)
-    if workspace == "Consulta e imagen":
-        image_workspace()
-        return
-
-    youtube_workspace()
-    if can_analyze_video:
-        st.divider()
-        st.subheader("Analizar un clip MP4")
-        clip_workspace()
-    else:
-        st.caption("Para analizar un MP4 autorizado, usa la instalación de Factory Guardian con el detector de video.")
+    workspace = navigation(can_analyze_video)
+    if workspace in {"overview", "assistant", "incidents", "guides"}:
+        st.caption("Registros y guías de demostración.")
+    if workspace == "overview":
+        overview(load_knowledge(), analyze)
+    elif workspace in {"visual", "assistant"}:
+        image_workspace(visual_first=workspace == "visual")
+    elif workspace == "incidents":
+        incidents_page(load_knowledge())
+    elif workspace == "guides":
+        guides_page(load_knowledge())
+    elif workspace == "video":
+        if can_analyze_video:
+            st.subheader("Referencia de YouTube")
+        youtube_workspace()
+        if can_analyze_video:
+            st.divider()
+            st.subheader("Analizar un clip MP4")
+            clip_workspace()
+        else:
+            st.caption("Para analizar un MP4 autorizado, usa la instalación de Factory Guardian con el detector de video.")

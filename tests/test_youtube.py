@@ -51,17 +51,17 @@ def test_public_app_shows_reference_and_clears_invalid_submission(tmp_path, monk
     monkeypatch.setenv("FACTORY_GUARDIAN_VIDEO_MODEL", str(tmp_path / "missing"))
     root = Path(__file__).resolve().parents[1]
     app = AppTest.from_file(str(root / "streamlit_app.py")).run()
-    app.radio[0].set_value("Referencia de YouTube").run()
+    app.sidebar.button(key="nav-video").click().run()
     app.text_input[0].set_value("https://youtu.be/M7lc1UVf-VE?si=ignored")
     app.text_input[1].set_value("0:05")
     app.text_input[2].set_value("0:15")
-    app.button[0].click().run()
+    next(button for button in app.button if button.label == "Abrir tramo").click().run()
 
     assert not app.exception
     assert app.get("iframe")[0].proto.src == "https://www.youtube.com/embed/M7lc1UVf-VE?start=5&end=15"
     assert not app.get("file_uploader")
 
     app.text_input[0].set_value("https://example.com/clip.mp4")
-    app.button[0].click().run()
+    next(button for button in app.button if button.label == "Abrir tramo").click().run()
     assert app.error
     assert not app.get("iframe")
