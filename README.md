@@ -1,6 +1,6 @@
 # Factory Guardian
 
-Asistente académico en español para consultar antecedentes ficticios sobre interacciones entre peatones y montacargas y clasificar escenas sintéticas de almacén. Está dirigido a supervisores y personal de seguridad. El registro conserva cuatro eventos de ejemplo y una guía demostrativa.
+Asistente en español para consultar antecedentes ficticios sobre interacciones entre peatones y montacargas y clasificar escenas sintéticas de almacén. Está dirigido a supervisores y personal de seguridad. El registro conserva cuatro eventos de ejemplo y una guía demostrativa.
 
 El trabajo parte del [Avance 1](docs/reporte.md). El chatbot NLTK, la base JSON, el notebook, la terminal y sus pruebas siguen disponibles. El Avance 2 incorpora TF-IDF, SVM y EfficientNet-B0. La aplicación final coordina los módulos mediante un agente híbrido que se utiliza desde Streamlit y una API REST Flask.
 

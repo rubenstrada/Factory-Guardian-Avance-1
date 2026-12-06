@@ -55,7 +55,6 @@ def main():
     st.set_page_config(page_title="Factory Guardian", page_icon="FG", layout="centered")
     st.title("Factory Guardian")
     st.caption("Consultas sobre registros de ejemplo y clasificación de escenas de almacén.")
-    st.info("Prototipo académico. La base de registros es ficticia y el modelo se entrenó con escenas sintéticas.")
     with st.form("analysis"):
         message = st.text_input("Consulta", placeholder="Estado NM-001", max_chars=2000)
         upload = st.file_uploader("Imagen", type=["jpg", "jpeg", "png", "webp"])

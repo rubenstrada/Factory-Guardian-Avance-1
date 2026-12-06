@@ -50,7 +50,7 @@ class HybridAgent:
         result = {
             "text": self._answer_text(text), "image": None,
             "agent": "hibrido_controlado",
-            "safety": "Demostración académica con datos ficticios y escenas sintéticas.",
+            "safety": "La clasificación de escena requiere revisión humana.",
         }
         if image_bytes is None:
             return result
