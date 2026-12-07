@@ -4,7 +4,21 @@ Asistente en español para consultar antecedentes ficticios sobre interacciones 
 
 El trabajo parte del [Avance 1](docs/reporte.md). El chatbot NLTK, la base JSON, el notebook, la terminal y sus pruebas siguen disponibles. El Avance 2 incorpora TF-IDF, SVM y EfficientNet-B0. La aplicación final coordina los módulos mediante un agente híbrido que se utiliza desde Streamlit y una API REST Flask.
 
-[Abrir Factory Guardian en Streamlit Community Cloud](https://factory-guardian-rubenstrada.streamlit.app/). La versión pública incluye consultas, clasificación de imágenes y un reproductor para referencias de YouTube. El análisis de archivos MP4 aparece cuando su detector está disponible en el backend.
+[Abrir Factory Guardian desde Cloudflare](https://factory-guardian.ruben-estrada.workers.dev/) · [Abrir directamente en Streamlit Community Cloud](https://factory-guardian-rubenstrada.streamlit.app/).
+
+La aplicación pública incluye el chat de seguridad, la inspección guiada de imágenes y la revisión de referencias de YouTube. El análisis de archivos MP4 aparece cuando su detector está disponible en el backend. El [manual de despliegue](docs/despliegue/cloudflare.md) explica dónde corre cada componente y cómo comprobar los enlaces.
+
+## Entregas académicas
+
+Cada etapa enlaza la revisión de código que se evaluó, sus pruebas y la evidencia correspondiente. El código se mantiene en un repositorio común.
+
+| Etapa | Guía |
+| --- | --- |
+| [Avance 1](docs/entregas/avance-1.md) | Chatbot de reglas con NLTK, catálogo, notebook y conversaciones de prueba. |
+| [Avance 2](docs/entregas/avance-2.md) | TF-IDF y SVM, EfficientNet-B0, evaluación e integración de texto e imagen. |
+| [Proyecto Final](docs/entregas/proyecto-final.md) | Agente híbrido, API Flask, Streamlit, chat, inspección guiada y despliegue. |
+
+[Mapa del repositorio y versiones de entrega](docs/entregas/README.md)
 
 ## Ejecutar
 

@@ -1,0 +1,71 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites name="pytest tests">
+  <testsuite name="pytest" errors="0" failures="0" skipped="0" tests="66" time="18.581" timestamp="2026-12-06T23:33:17.232738-06:00">
+    <testcase classname="tests.test_bot" name="test_recognizes_eight_supported_intents[Hola-saludo-fragments0]" time="0.002" />
+    <testcase classname="tests.test_bot" name="test_recognizes_eight_supported_intents[Ayuda-ayuda-fragments1]" time="0.001" />
+    <testcase classname="tests.test_bot" name="test_recognizes_eight_supported_intents[\xbfCu\xe1l es tu alcance?-alcance-fragments2]" time="0.001" />
+    <testcase classname="tests.test_bot" name="test_recognizes_eight_supported_intents[\xbfCu\xe1ntos near-miss hay en Cruce C?-consultar_eventos-fragments3]" time="0.001" />
+    <testcase classname="tests.test_bot" name="test_recognizes_eight_supported_intents[Estado NM-001-consultar_estado-fragments4]" time="0.001" />
+    <testcase classname="tests.test_bot" name="test_recognizes_eight_supported_intents[Procedimiento Cruce C-consultar_procedimiento-fragments5]" time="0.001" />
+    <testcase classname="tests.test_bot" name="test_recognizes_eight_supported_intents[Adi\xf3s-despedida-fragments6]" time="0.001" />
+    <testcase classname="tests.test_bot" name="test_recognizes_eight_supported_intents[\xbfQu\xe9 clima har\xe1 ma\xf1ana?-no_reconocida-fragments7]" time="0.001" />
+    <testcase classname="tests.test_bot" name="test_greeting_does_not_hide_the_useful_query[Hola, \xbfCU\xc1NTOS EVENTOS hay en CRUCE C?]" time="0.001" />
+    <testcase classname="tests.test_bot" name="test_greeting_does_not_hide_the_useful_query[\xa1BUENOS D\xcdAS! necesito consultar near-miss del cruce c.]" time="0.001" />
+    <testcase classname="tests.test_bot" name="test_valid_empty_zone_returns_zero_not_unknown[Eventos en ANDEN A-And\xe9n A]" time="0.001" />
+    <testcase classname="tests.test_bot" name="test_valid_empty_zone_returns_zero_not_unknown[Near-miss en Pasillo B-Pasillo B]" time="0.001" />
+    <testcase classname="tests.test_bot" name="test_unknown_identifier_is_explicit_not_an_invented_status" time="0.001" />
+    <testcase classname="tests.test_bot" name="test_missing_parameters_ask_for_a_complete_reformulation[\xbfCu\xe1ntos eventos hay?-consultar_eventos-consulta completa]" time="0.001" />
+    <testcase classname="tests.test_bot" name="test_missing_parameters_ask_for_a_complete_reformulation[Eventos en Cruce X-consultar_eventos-zona]" time="0.001" />
+    <testcase classname="tests.test_bot" name="test_missing_parameters_ask_for_a_complete_reformulation[Necesito el estado-consultar_estado-ID completo]" time="0.001" />
+    <testcase classname="tests.test_bot" name="test_missing_parameters_ask_for_a_complete_reformulation[Quiero una gu\xeda-consultar_procedimiento-consulta completa]" time="0.001" />
+    <testcase classname="tests.test_bot" name="test_partial_followup_does_not_pretend_to_remember_context" time="0.001" />
+    <testcase classname="tests.test_bot" name="test_count_is_derived_from_supplied_knowledge_not_a_constant" time="0.010" />
+    <testcase classname="tests.test_bot" name="test_empty_or_punctuation_only_input_asks_for_help[]" time="0.001" />
+    <testcase classname="tests.test_bot" name="test_empty_or_punctuation_only_input_asks_for_help[   ]" time="0.001" />
+    <testcase classname="tests.test_bot" name="test_empty_or_punctuation_only_input_asks_for_help[...?!]" time="0.001" />
+    <testcase classname="tests.test_bot" name="test_procedure_not_available_is_not_fabricated" time="0.001" />
+    <testcase classname="tests.test_bot" name="test_conversation_suite_has_ten_independent_sessions_and_real_passes" time="0.004" />
+    <testcase classname="tests.test_bot" name="test_conversation_evaluator_exposes_incorrect_expectation" time="0.001" />
+    <testcase classname="tests.test_dashboard" name="test_overview_uses_catalog_and_shortcuts_open_the_workspaces" time="0.834" />
+    <testcase classname="tests.test_dashboard" name="test_image_error_keeps_the_instruction_from_the_api" time="0.246" />
+    <testcase classname="tests.test_entregas" name="test_text_without_learned_vocabulary_abstains" time="0.017" />
+    <testcase classname="tests.test_entregas" name="test_image_decoding_requires_supported_content" time="0.068" />
+    <testcase classname="tests.test_entregas" name="test_json_text_and_health_with_missing_models" time="6.340" />
+    <testcase classname="tests.test_entregas" name="test_failed_image_keeps_successful_text" time="0.612" />
+    <testcase classname="tests.test_notebook" name="test_self_contained_notebook_runs_from_an_empty_directory" time="5.125" />
+    <testcase classname="tests.test_phase2" name="test_preprocessing_four_steps" time="0.001" />
+    <testcase classname="tests.test_phase2" name="test_original_bot_still_reads_json" time="0.001" />
+    <testcase classname="tests.test_phase2" name="test_dataset_and_pipeline" time="0.006" />
+    <testcase classname="tests.test_phase2" name="test_agent_fallback_without_vision_model" time="0.004" />
+    <testcase classname="tests.test_phase2" name="test_agent_with_fitted_text_model" time="0.004" />
+    <testcase classname="tests.test_phase2" name="test_api_if_flask_installed" time="0.600" />
+    <testcase classname="tests.test_revision" name="test_agent_explains_ambiguous_zone_without_selecting_one" time="0.003" />
+    <testcase classname="tests.test_revision" name="test_uniform_image_is_marked_unevaluable_before_classification" time="0.003" />
+    <testcase classname="tests.test_revision" name="test_intervals_require_repeated_evidence_and_distinguish_approach" time="0.001" />
+    <testcase classname="tests.test_revision" name="test_video_endpoint_checks_form_and_reports_missing_detector" time="0.010" />
+    <testcase classname="tests.test_revision" name="test_overlapping_pairs_become_one_review_interval" time="0.001" />
+    <testcase classname="tests.test_revision" name="test_public_base_does_not_offer_unconfigured_video" time="0.189" />
+    <testcase classname="tests.test_safety_chat" name="test_chat_cites_guidance_and_keeps_follow_up_context" time="0.013" />
+    <testcase classname="tests.test_safety_chat" name="test_chat_keeps_catalog_queries_and_prioritizes_an_emergency" time="0.009" />
+    <testcase classname="tests.test_safety_chat" name="test_chat_page_keeps_the_conversation_and_removes_the_sidebar_notice" time="0.217" />
+    <testcase classname="tests.test_visual_inspection" name="test_stream_reports_real_steps_and_returns_a_focus_map" time="0.175" />
+    <testcase classname="tests.test_visual_inspection" name="test_stream_rejected_picture_preserves_text_without_inventing_steps" time="0.075" />
+    <testcase classname="tests.test_visual_inspection" name="test_dark_reference_has_a_recovery_instruction" time="0.011" />
+    <testcase classname="tests.test_visual_inspection" name="test_review_requires_a_reason_and_is_separate_from_the_prediction" time="0.270" />
+    <testcase classname="tests.test_youtube" name="test_reference_uses_official_player_with_selected_range[https://www.youtube.com/watch?v=M7lc1UVf-VE&amp;t=90s&amp;list=ignored]" time="0.001" />
+    <testcase classname="tests.test_youtube" name="test_reference_uses_official_player_with_selected_range[https://youtu.be/M7lc1UVf-VE?si=ignored]" time="0.001" />
+    <testcase classname="tests.test_youtube" name="test_reference_uses_official_player_with_selected_range[https://m.youtube.com/shorts/M7lc1UVf-VE]" time="0.001" />
+    <testcase classname="tests.test_youtube" name="test_reference_uses_official_player_with_selected_range[https://www.youtube.com/live/M7lc1UVf-VE]" time="0.001" />
+    <testcase classname="tests.test_youtube" name="test_reference_uses_official_player_with_selected_range[https://www.youtube-nocookie.com/embed/M7lc1UVf-VE]" time="0.001" />
+    <testcase classname="tests.test_youtube" name="test_invalid_links_are_rejected_before_rendering[https://youtube.com.example.com/watch?v=M7lc1UVf-VE]" time="0.001" />
+    <testcase classname="tests.test_youtube" name="test_invalid_links_are_rejected_before_rendering[https://www.youtube.com@example.com/watch?v=M7lc1UVf-VE]" time="0.001" />
+    <testcase classname="tests.test_youtube" name="test_invalid_links_are_rejected_before_rendering[https://www.youtube.com/watch?v=invalid]" time="0.001" />
+    <testcase classname="tests.test_youtube" name="test_invalid_links_are_rejected_before_rendering[https://www.youtube.com/playlist?list=PLexample]" time="0.001" />
+    <testcase classname="tests.test_youtube" name="test_invalid_links_are_rejected_before_rendering[file:///local/video.mp4]" time="0.001" />
+    <testcase classname="tests.test_youtube" name="test_invalid_links_are_rejected_before_rendering[https://www.youtube.com/watch?v=M7lc1UVf-VE&amp;v=dQw4w9WgXcQ]" time="0.001" />
+    <testcase classname="tests.test_youtube" name="test_reference_validates_times[1:20-1:20]" time="0.001" />
+    <testcase classname="tests.test_youtube" name="test_reference_validates_times[1:20-1:19]" time="0.001" />
+    <testcase classname="tests.test_youtube" name="test_reference_validates_times[1:95-2:00]" time="0.001" />
+    <testcase classname="tests.test_youtube" name="test_public_app_shows_reference_and_clears_invalid_submission" time="0.202" />
+  </testsuite>
+</testsuites>

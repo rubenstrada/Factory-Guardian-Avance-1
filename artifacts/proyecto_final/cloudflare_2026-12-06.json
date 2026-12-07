@@ -1,0 +1,26 @@
+{
+  "fecha_local": "2026-12-06",
+  "zona_horaria": "America/Mexico_City",
+  "revision_aplicacion": "5d8060f3ad8f5b647310767ff06e0a62e19b42fe",
+  "enlace_fijo": {
+    "proveedor": "Cloudflare Workers",
+    "worker": "factory-guardian",
+    "url": "https://factory-guardian.ruben-estrada.workers.dev/",
+    "http_sin_seguir_redireccion": 302,
+    "destino": "https://factory-guardian-rubenstrada.streamlit.app/",
+    "http_en_destino": 200,
+    "prueba_navegador": "El Chat de seguridad respondió una consulta de EPP con la referencia NOM-017-STPS-2024."
+  },
+  "quick_tunnel": {
+    "url_probada": "https://app-steam-wishes-elevation.trycloudflare.com/",
+    "origen_local": "http://127.0.0.1:8504",
+    "resultado_salud": "ok",
+    "prueba_navegador": "Una solicitud con texto e imagen devolvió cuatro registros en Cruce C y una posible maniobra insegura de montacargas.",
+    "vigencia": "Temporal. La dirección depende de la ejecución de cloudflared."
+  },
+  "diagnostico_previo": {
+    "direccion_temporal_anterior": "No resolvió en la comprobación.",
+    "origen_local": "El puerto 8504 rechazó la conexión antes de reiniciar Streamlit.",
+    "streamlit_cloud": "HTTP 200 antes de reactivar el origen local."
+  }
+}

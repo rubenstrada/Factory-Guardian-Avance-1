@@ -1,5 +1,7 @@
 # Estado verificable de Factory Guardian
 
+Las comprobaciones de la versión publicada más reciente se enlazan desde [Proyecto Final](entregas/proyecto-final.md). Los resultados de esta página conservan las cifras de las revisiones de entrenamiento y despliegue inicial.
+
 - **Texto.** Se reprodujeron exactamente las 35 predicciones del ZIP sobre un corpus sintético manual de 140 consultas y siete intenciones. Accuracy 74.29 %, F1 macro 74.52 %, frente a 14.29 % y 3.57 % de la clase mayoritaria. La clase ayuda obtuvo F1 40.00 % y se confundió con alcance y procedimiento. Repetir la partición permite auditar la ejecución, con expresiones que siguen procediendo del mismo diseño de ejemplos. [Métricas](../artifacts/nlp_metrics.json)
 - **Visión.** Tras excluir dos ejemplos con bytes idénticos y fotogramas distintos, se evaluó EfficientNet-B0 en 184 imágenes sintéticas, de 35 fotogramas que quedaron fuera de entrenamiento y validación. Accuracy 65.76 %, precision macro 66.32 %, recall macro 62.36 % y F1 macro 63.08 %. Los 12 apilamientos inadecuados clasificados como `safe` impiden interpretar esta salida como autorización de operación. [Dataset](../artifacts/vision_dataset.json) y [métricas](../artifacts/vision_metrics.json)
 - **Chatbot.** Las diez conversaciones del Avance 1 volvieron a pasar sus 20 turnos, en casos funcionales predeterminados. El resultado mide correspondencia en el guion, con usuarios reales aún por evaluar. [Transcripciones originales](../artifacts/conversations.md)
