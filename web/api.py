@@ -1,10 +1,11 @@
 """API REST Flask de inferencia para Factory Guardian."""
+import json
 import logging
 import time
 from threading import BoundedSemaphore
 from uuid import uuid4
 
-from flask import Flask, g, jsonify, request
+from flask import Flask, Response, g, jsonify, request
 
 from factory_guardian.agent import HybridAgent
 from factory_guardian.video import MAX_VIDEO_BYTES, ClipAnalyzer, GroundingDetector, video_model_path
@@ -13,6 +14,7 @@ from factory_guardian.vision import MAX_IMAGE_BYTES
 IMAGE_TYPES = {"image/jpeg", "image/png", "image/webp"}
 VIDEO_TYPES = {"video/mp4", "application/mp4"}
 DEFAULT_VIDEO = object()
+INSPECTION_STREAM = "application/x-ndjson"
 
 
 def load_video(app):
@@ -40,6 +42,23 @@ def create_app(agent=None, video_analyzer=DEFAULT_VIDEO):
         video_analyzer = load_video(app)
     video_slot = BoundedSemaphore(1)
 
+    def inspection_stream(text, content, request_id, started):
+        image_status = "interrumpida"
+        try:
+            for event in controller.inspect(text, content):
+                if event["stage"] == "result":
+                    event["result"]["request_id"] = request_id
+                    image_status = event["result"]["image"]["status"]
+                yield json.dumps(event, ensure_ascii=False) + "\n"
+        except Exception:
+            image_status = "error"
+            app.logger.exception("Inference failure request=%s", request_id)
+            yield json.dumps({"stage": "failed", "error": "No se pudo completar la inspección. Intenta de nuevo."},
+                             ensure_ascii=False) + "\n"
+        finally:
+            app.logger.info("request=%s endpoint=analyze http=200 ms=%.1f image=%s",
+                            request_id, (time.perf_counter() - started) * 1000, image_status)
+
     @app.before_request
     def start_timer():
         g.started = time.perf_counter()
@@ -49,7 +68,7 @@ def create_app(agent=None, video_analyzer=DEFAULT_VIDEO):
     def record_request(response):
         duration = (time.perf_counter() - g.started) * 1000
         response.headers["X-Request-ID"] = g.request_id
-        if request.endpoint in {"health", "analyze", "analyze_video"}:
+        if response.mimetype != INSPECTION_STREAM and request.endpoint in {"health", "analyze", "analyze_video"}:
             app.logger.info("request=%s endpoint=%s http=%d ms=%.1f image=%s",
                             g.request_id, request.endpoint, response.status_code, duration,
                             g.get("image_status", "none"))
@@ -82,6 +101,11 @@ def create_app(agent=None, video_analyzer=DEFAULT_VIDEO):
             return jsonify(error="Escribe una consulta de hasta 2,000 caracteres."), 400
         if not text.strip() and content is None:
             return jsonify(error="Escribe una consulta o adjunta una imagen."), 400
+        if content is not None and request.accept_mimetypes.best_match(
+            ["application/json", INSPECTION_STREAM]
+        ) == INSPECTION_STREAM:
+            return Response(inspection_stream(text, content, g.request_id, g.started), mimetype=INSPECTION_STREAM,
+                            headers={"Cache-Control": "no-store", "X-Accel-Buffering": "no"})
         try:
             result = controller.analyze(text, image_bytes=content)
         except Exception:

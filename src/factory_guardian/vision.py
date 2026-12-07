@@ -1,4 +1,5 @@
 """Inferencia de escenas sintéticas mediante EfficientNet-B0."""
+from base64 import b64encode
 from io import BytesIO
 from pathlib import Path
 
@@ -75,3 +76,30 @@ class VisionClassifier:
             "probability_uncalibrated": round(float(confidence), 4),
             "warning": "Confirma el hallazgo en sitio antes de tomar una decisión.",
         }
+
+    def focus_map(self, image, label):
+        """Superpone el Grad-CAM de la categoría estimada sobre la imagen orientada."""
+        tensor = self.transform(image).unsqueeze(0)
+        with self.torch.no_grad():
+            features = self.model.features(tensor)
+        with self.torch.enable_grad():
+            features.requires_grad_(True)
+            pooled = self.model.avgpool(features).flatten(1)
+            logit = self.model.classifier(pooled)[0, self.classes.index(label)]
+            gradient, = self.torch.autograd.grad(logit, features)
+        weights = gradient[0].mean(dim=(-2, -1), keepdim=True)
+        heat = (weights * features.detach()[0]).sum(dim=0).relu()
+        peak = heat.max()
+        if not self.torch.isfinite(heat).all() or peak - heat.min() <= 1e-9:
+            return None
+
+        height, width = heat.shape
+        alpha = bytes((heat * (170 / peak)).to(self.torch.uint8).reshape(-1).tolist())
+        preview = image.copy()
+        preview.thumbnail((900, 900), Image.Resampling.LANCZOS)
+        mask = Image.frombytes("L", (width, height), alpha).resize(preview.size, Image.Resampling.BILINEAR)
+        highlight = Image.new("RGB", preview.size, "#ff741f")
+        overlay = Image.composite(highlight, preview, mask)
+        buffer = BytesIO()
+        overlay.save(buffer, format="JPEG", quality=86, optimize=True)
+        return b64encode(buffer.getvalue()).decode("ascii")

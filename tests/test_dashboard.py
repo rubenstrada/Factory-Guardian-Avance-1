@@ -39,7 +39,7 @@ def test_image_error_keeps_the_instruction_from_the_api(monkeypatch):
     from web import streamlit_app
 
     monkeypatch.setattr(streamlit_app, "api_url", lambda: "http://localhost")
-    response = Mock(ok=False)
+    response = Mock(ok=False, headers={"Content-Type": "application/json"})
     response.json.return_value = {
         "text": {"intent": "sin_texto", "reply": "Solicitud visual"},
         "image": {"status": "error", "message": "Adjunta una imagen con la zona visible."},

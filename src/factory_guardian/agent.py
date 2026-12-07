@@ -3,6 +3,7 @@ import logging
 from pathlib import Path
 
 from .bot import FactoryGuardianBot, tokenize
+from .image_quality import measure_quality
 from .nlp_model import classify_intent, load_pipeline
 from .vision import VisionClassifier, decode_image
 
@@ -54,25 +55,41 @@ class HybridAgent:
         return {"intent": reply.intent, "reply": reply.text, "source": source, "ml_intent": learned}
 
     def analyze(self, text="", image_bytes=None):
+        return next(event["result"] for event in self.inspect(text, image_bytes, explain=False) if "result" in event)
+
+    def inspect(self, text, image_bytes, *, explain=True):
+        if explain and image_bytes is not None:
+            yield {"stage": "validating"}
         result = {
             "text": self._answer_text(text), "image": None,
             "agent": "hibrido_controlado",
             "safety": "La clasificación de escena requiere revisión humana.",
         }
         if image_bytes is None:
-            return result
+            yield {"stage": "result", "result": result}
+            return
         try:
             image = decode_image(image_bytes)
         except ValueError as exc:
             result["image"] = {"status": "error", "message": str(exc)}
-            return result
+            yield {"stage": "result", "result": result}
+            return
+
+        quality = measure_quality(image) if explain else None
+        if explain:
+            yield {"stage": "quality", "quality": quality}
         if self.vision is None:
             result["image"] = {
                 "status": "unavailable",
                 "message": "La inspección visual no está disponible en este momento. Intenta de nuevo más tarde.",
             }
-            return result
+            if quality is not None:
+                result["image"]["quality"] = quality
+            yield {"stage": "result", "result": result}
+            return
 
+        if explain:
+            yield {"stage": "classifying"}
         result["image"] = {"status": "ok", **self.vision.predict(image)}
         if result["image"]["label"] == "safe":
             result["image"]["warning"] = "Verifica las condiciones de seguridad en sitio antes de cerrar la inspección."
@@ -80,4 +97,12 @@ class HybridAgent:
         result["summary"] = f"Categoría visual estimada: {category}."
         if text.strip():
             result["summary"] = f"{result['text']['reply']} {result['summary']}"
-        return result
+        if explain:
+            yield {"stage": "explaining"}
+            result["image"]["quality"] = quality
+            try:
+                result["image"]["focus_map_jpeg"] = self.vision.focus_map(image, result["image"]["label"])
+            except RuntimeError:
+                logger.exception("focus_map_unavailable")
+                result["image"]["focus_map_jpeg"] = None
+        yield {"stage": "result", "result": result}

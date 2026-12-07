@@ -1,16 +1,21 @@
 """Interfaz web de Factory Guardian."""
 from base64 import b64decode
+from contextlib import closing, nullcontext
 from importlib.util import find_spec
 import json
 import os
 from pathlib import Path
 from threading import Thread
+from uuid import uuid4
 
 import requests
 import streamlit as st
 
 from factory_guardian.bot import load_knowledge
 from web.dashboard import guides_page, incidents_page, navigation, overview
+from web.inspection import (
+    STREAM_TYPE, read_inspection, show_quality, show_review_log, show_visual_evidence, supervisor_review,
+)
 from web.youtube import youtube_reference
 
 DEMO = Path(__file__).resolve().parents[1] / "data/demo"
@@ -49,6 +54,8 @@ def show_result(data):
     if image["status"] != "ok":
         st.warning(image["message"])
         return
+    if image.get("quality", {}).get("notices"):
+        st.warning("La calidad de la toma limita la revisión. Consulta los avisos y considera solicitar otra imagen.")
     st.markdown(f"**{image['label_es']}**")
     if image["label"] == "safe":
         st.warning(image["warning"])
@@ -71,55 +78,78 @@ def image_workspace(visual_first=False):
         if visual_first:
             message = st.text_input("Consulta (opcional)", placeholder="Estado NM-001", max_chars=2000)
         submitted = st.form_submit_button("Analizar imagen" if visual_first else "Enviar consulta", type="primary")
-    if not submitted:
-        return
-    if upload is not None and use_sample:
-        st.warning("Para usar tu imagen, desmarca «Usar imagen de referencia».")
-        return
-    if not message.strip() and upload is None and not use_sample:
-        st.warning("Para continuar, escribe una consulta o selecciona una imagen.")
-        return
-
-    files = None
-    if upload is not None:
-        if upload.size > 10 * 1024 * 1024:
-            st.error("Adjunta una imagen de hasta 10 MB.")
+    if submitted:
+        st.session_state.pop("active-inspection", None)
+        if upload is not None and use_sample:
+            st.warning("Para usar tu imagen, desmarca «Usar imagen de referencia».")
             return
-        files = {"image": (upload.name, upload.getvalue(), upload.type)}
-    elif use_sample:
-        files = {"image": (SAMPLE.name, SAMPLE.read_bytes(), "image/jpeg")}
+        if not message.strip() and upload is None and not use_sample:
+            st.warning("Para continuar, escribe una consulta o selecciona una imagen.")
+            return
 
-    data = analyze(message, files)
-    if data is not None:
+        files = None
+        if upload is not None:
+            if upload.size > 10 * 1024 * 1024:
+                st.error("Adjunta una imagen de hasta 10 MB.")
+                return
+            files = {"image": (upload.name, upload.getvalue(), upload.type)}
+        elif use_sample:
+            files = {"image": (SAMPLE.name, SAMPLE.read_bytes(), "image/jpeg")}
+
+        if data := analyze(message, files):
+            st.session_state["active-inspection"] = (
+                data, files["image"][1] if files else None, use_sample,
+            )
+
+    if active := st.session_state.get("active-inspection"):
+        data, content, sample = active
         show_result(data)
-        if files and data["image"] and data["image"]["status"] == "ok":
-            caption = "Imagen sintética de referencia · Jaskirat Singh Sohal · CC BY 4.0" if use_sample else "Imagen analizada"
-            st.image(files["image"][1], caption=caption, width=480)
+        if image := data["image"]:
+            if image["status"] == "ok" and content is not None:
+                caption = "Imagen sintética de referencia · Jaskirat Singh Sohal · CC BY 4.0" if sample else "Imagen analizada"
+                show_visual_evidence(image, content, caption)
+            if quality := image.get("quality"):
+                show_quality(quality)
+            if image["status"] == "ok":
+                supervisor_review(data["request_id"], image)
+    show_review_log()
 
 
 def analyze(message, files=None):
+    progress = st.status("Enviando la imagen…", expanded=True) if files else None
+    result = None
     try:
-        with st.spinner("Preparando el resultado…"):
+        with nullcontext() if progress is not None else st.spinner("Preparando el resultado…"):
             response = requests.post(
                 f"{api_url()}/api/v1/analyze", data={"message": message},
                 files=files, timeout=(5, 30),
+                headers={"Accept": STREAM_TYPE if files else "application/json"}, stream=bool(files),
             )
-            data = response.json()
+            with closing(response):
+                uses_stream = progress is not None and response.headers.get("Content-Type", "").startswith(STREAM_TYPE)
+                data = read_inspection(response, progress) if uses_stream else response.json()
         if not isinstance(data, dict):
             raise ValueError
         if "error" in data or (not response.ok and not data.get("image")):
             st.error(data.get("error", "No se pudo completar el análisis. Intenta de nuevo."))
-            return None
-        if not isinstance(data["text"]["reply"], str):
+        elif not isinstance(data["text"]["reply"], str):
             raise ValueError
-        return data
+        else:
+            if files:
+                data["request_id"] = data.get("request_id") or response.headers.get("X-Request-ID") or uuid4().hex
+            result = data
     except requests.Timeout:
         st.error("El análisis superó el tiempo de espera. Intenta de nuevo.")
     except requests.RequestException:
         st.error("No se pudo conectar con el servicio de análisis. Intenta de nuevo.")
     except (TypeError, KeyError, ValueError):
         st.error("No se pudo mostrar el resultado. Intenta de nuevo.")
-    return None
+    if progress is not None:
+        if result and (result.get("image") or {}).get("status") == "ok":
+            progress.update(label="Inspección lista para revisión", state="complete", expanded=False)
+        else:
+            progress.update(label="La inspección requiere atención", state="error")
+    return result
 
 
 def show_clip(clip, result):

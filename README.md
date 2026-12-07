@@ -21,6 +21,16 @@ La interfaz llama a Flask por HTTP. Si `FACTORY_GUARDIAN_API_URL` está definida
 
 La terminal del Avance 1 sigue disponible con `python -m factory_guardian.cli`. Para ejecutar Flask en `127.0.0.1:5000` de forma independiente usa `python -m web.api`. Flask publica `GET /health` y `POST /api/v1/analyze`. El segundo recibe JSON con `message` o formulario con `message` e `image`.
 
+## Inspección visual guiada
+
+La inspección muestra las etapas que reporta Flask a medida que se ejecutan. Antes de estimar la categoría, mide el tamaño de la imagen, la proporción de zonas muy oscuras o muy claras y el detalle de bordes. Los umbrales son orientativos. La interfaz pide revisar por separado qué partes del área y del equipo aparecen en el encuadre.
+
+La segunda imagen superpone un mapa [Grad-CAM](https://arxiv.org/abs/1610.02391) calculado con la categoría estimada y la última capa convolucional de EfficientNet. El mapa señala influencia sobre la predicción con una resolución espacial aproximada. La categoría y su puntuación se evalúan junto con la escena original y el contexto del supervisor.
+
+Con una imagen adjunta, el cliente puede solicitar `Accept: application/x-ndjson` en `POST /api/v1/analyze`. Se emite un objeto por línea con la etapa iniciada o la medición obtenida. El último objeto contiene el resultado o un mensaje de error. Los clientes existentes pueden seguir recibiendo JSON en la misma ruta.
+
+El supervisor puede confirmar o descartar la observación, o solicitar otra toma, con un motivo. El registro descargable incluye el identificador de solicitud, la predicción original y la decisión humana. Se conserva en la sesión y se exporta en JSON para guardar una copia.
+
 ## Revisión de video
 
 En **Videos de referencia** puedes pegar el enlace de un video, elegir el inicio y un fin opcional con el formato `m:ss` y abrir el tramo. El enlace **Ver en YouTube desde el inicio indicado** abre el video en el momento elegido. En una instalación con el detector, este formulario aparece en **Revisión de video**, junto a la carga del clip autorizado.
