@@ -1,0 +1,119 @@
+{
+  "sources": {
+    "materials": {
+      "title": "NOM-006-STPS-2023 · Manejo de materiales",
+      "url": "https://sidof.segob.gob.mx/notas/docFuente/5719397"
+    },
+    "ppe": {
+      "title": "NOM-017-STPS-2024 · Equipo de protección personal",
+      "url": "https://dof.gob.mx/website/normasOficiales/9496/stps/stps.html"
+    },
+    "chemicals": {
+      "title": "NOM-018-STPS-2015 · Comunicación de peligros químicos",
+      "url": "https://dof.gob.mx/normasOficiales/5829/stps3a11_C/stps3a11_C.html"
+    },
+    "incidents": {
+      "title": "NOM-019-STPS-2011 · Comisiones de seguridad e higiene",
+      "url": "https://dof.gob.mx/normasOficiales/4363/stps/stps.htm"
+    },
+    "signs": {
+      "title": "NOM-026-STPS-2008 · Señales de seguridad e higiene",
+      "url": "https://dof.gob.mx/normasOficiales/3283/stps/stps.htm"
+    }
+  },
+  "topics": [
+    {
+      "id": "revision_montacargas",
+      "title": "Revisión del montacargas",
+      "source": "materials",
+      "section": "apartado 8.5",
+      "terms": ["montacargas", "monta cargas", "monta carga", "carretilla elevadora", "forklift", "preoperativa", "frenos", "horquillas", "claxon", "alarma de reversa"],
+      "questions": ["¿Qué reviso antes de operar un montacargas?", "¿Qué hago si detecto una falla en los frenos?", "Revisión preoperativa del montacargas", "La alarma de reversa no sirve", "¿Quién puede usar la carretilla elevadora?"],
+      "reply": "Antes de operar, revisa el montacargas con la lista de tu planta y el manual del fabricante.",
+      "steps": [
+        "Comprueba los elementos de seguridad indicados, como frenos, cinturón, luces y alarma de reversa.",
+        "Si detectas una anomalía, retira el equipo de servicio según el procedimiento y avisa a mantenimiento."
+      ],
+      "responsible": "La operación corresponde a personal capacitado y autorizado. El personal designado por la planta gestiona la revisión y el mantenimiento conforme al programa y al fabricante."
+    },
+    {
+      "id": "cruces",
+      "title": "Cruces peatonales",
+      "source": "materials",
+      "section": "apartados 7.2, 8.5 y 9.3",
+      "terms": ["peatón", "peatones", "peatonal", "cruce", "cruzar", "cruzo", "cruces", "punto ciego", "puntos ciegos", "visibilidad", "pasillo", "pasillos", "obstáculo"],
+      "questions": ["¿Cómo cruzo si circulan montacargas?", "Cruces peatonales con montacargas", "Hay un punto ciego en el pasillo", "¿Qué hago si hay peatones en la ruta del montacargas?", "¿Qué hago si un pasillo está obstruido?", "Cómo separar tránsito peatonal y vehículos", "¿Cómo sé si me ve el operador?"],
+      "reply": "Usa el paso peatonal marcado y respeta las indicaciones de la zona. Espera en un lugar seguro si la visibilidad o el paso están comprometidos.",
+      "steps": [
+        "Reporta al responsable del área las obstrucciones, puntos ciegos o cruces sin señalización visible."
+      ],
+      "responsible": "El responsable del área debe coordinar la revisión del cruce con seguridad y confirmar las rutas y medidas vigentes antes de reanudar el tránsito afectado."
+    },
+    {
+      "id": "epp",
+      "title": "Equipo de protección personal",
+      "source": "ppe",
+      "section": "apartados 5 a 7",
+      "terms": ["epp", "protección personal", "equipo de protección", "casco", "chaleco", "guantes", "lentes", "botas", "calzado", "gafas", "protección auditiva"],
+      "questions": ["¿Qué protección personal necesito en el almacén?", "Equipo de protección personal EPP", "¿Necesito casco o botas de seguridad?", "¿Qué equipo debo usar para entrar al área?", "Mi equipo de protección está dañado", "EPP para operadores del almacén"],
+      "reply": "El EPP se elige según los riesgos de tu tarea y del área. Consulta la señalización y la lista de equipo que tu planta asigna a ese puesto.",
+      "steps": [
+        "Revisa el estado del equipo al iniciar el turno y úsalo conforme a tu capacitación.",
+        "Si está deteriorado o dejó de protegerte, avisa a tu responsable para que gestione el reemplazo."
+      ],
+      "responsible": "El patrón determina el EPP a partir del análisis de riesgos de cada puesto y área. El responsable de seguridad puede ayudarte a confirmar qué equipo está asignado a tu tarea."
+    },
+    {
+      "id": "estiba",
+      "title": "Estiba y almacenamiento",
+      "source": "materials",
+      "section": "apartados 9.3 a 9.5",
+      "terms": ["estiba", "estibar", "apilar", "apilo", "apilamiento", "rack", "racks", "anaqueles", "estante", "estantería", "tarimas", "pallet"],
+      "questions": ["¿Cómo apilo cajas en un almacén?", "Estiba inestable de tarimas", "¿Qué reviso en un estante para almacenar materiales?", "¿Qué hago si un rack está dañado?", "Apilamiento de cargas pesadas"],
+      "reply": "Verifica que la estiba esté estable y que el estante o superficie pueda soportar la carga. Coloca el material más pesado en la parte baja del apilamiento.",
+      "steps": [
+        "Mantén libres los pasillos y reporta estanterías dañadas antes de volver a cargarlas."
+      ],
+      "responsible": "El responsable del almacenamiento debe coordinar la revisión de la estiba y solicitar la inspección del estante según el programa de mantenimiento."
+    },
+    {
+      "id": "derrames",
+      "title": "Derrames y fugas",
+      "source": "chemicals",
+      "section": "sección 6 de la hoja de datos de seguridad",
+      "terms": ["derrame", "derrames", "derramado", "fuga", "fugas", "producto químico", "sustancia química", "hds"],
+      "questions": ["¿Qué hago si hay un derrame en el piso?", "Derrame de un líquido desconocido", "Fuga de una sustancia química", "¿Dónde consulto información para atender un derrame?", "Hay aceite derramado en el pasillo"],
+      "reply": "Aléjate de la zona afectada y avisa por el canal de emergencias de la planta. Si se trata de un producto químico, la sección 6 de su hoja de datos de seguridad orienta la respuesta.",
+      "steps": [
+        "Deja la intervención al personal capacitado según el procedimiento de la planta y la hoja del producto."
+      ],
+      "responsible": "La atención corresponde al personal designado y capacitado en el plan de respuesta de la planta. Reporta dónde ocurrió y qué producto indica la etiqueta si puedes comprobarlo desde un lugar seguro."
+    },
+    {
+      "id": "reportar_incidente",
+      "title": "Reporte de un incidente",
+      "source": "incidents",
+      "section": "apartados 4.10, 5.9 y 6.5",
+      "terms": ["reporte de seguridad", "incidente", "incidentes", "casi accidente", "casi choca", "conato", "near miss", "condición insegura"],
+      "questions": ["¿Cómo reporto un casi accidente?", "¿Qué datos debo anotar de un incidente?", "Un montacargas casi choca con un peatón", "¿Dónde aviso una condición insegura?", "¿Qué hago después de un evento sin lesiones?"],
+      "reply": "Avisa al responsable de seguridad por el canal de tu planta aunque no haya lesiones. Un incidente sin lesiones también aporta información para prevenir otro evento.",
+      "steps": [
+        "Registra zona, hora, equipos involucrados y qué ocurrió. Incluye solo hechos que pudiste observar."
+      ],
+      "responsible": "Avisa al responsable de seguridad o al canal de reportes de tu planta. La comisión de seguridad e higiene puede requerir información para la investigación."
+    },
+    {
+      "id": "senales",
+      "title": "Señalización de seguridad",
+      "source": "signs",
+      "section": "apartados 7 y 8",
+      "terms": ["señal de seguridad", "señales de seguridad", "señalización", "pictograma", "ruta de evacuación", "salida de emergencia"],
+      "questions": ["¿Qué significa una señal amarilla de seguridad?", "Colores de las señales de seguridad", "¿Cómo leo el letrero de una ruta de evacuación?", "¿Qué hago si falta una señal en el pasillo?"],
+      "reply": "Interpreta el color junto con el símbolo de la señal y las instrucciones del área. El amarillo indica precaución y el verde identifica condiciones seguras, como rutas de evacuación señalizadas.",
+      "steps": [
+        "Reporta señales faltantes, cubiertas o difíciles de leer al responsable del área."
+      ],
+      "responsible": "Reporta la señal al responsable de seguridad del área para que pueda verificar su ubicación, visibilidad y significado según el procedimiento."
+    }
+  ]
+}

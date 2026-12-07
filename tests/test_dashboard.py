@@ -12,7 +12,6 @@ def test_overview_uses_catalog_and_shortcuts_open_the_workspaces():
     events = knowledge["events"]
     assert not app.exception
     assert app.title[0].value == "Vista general"
-    assert any("simulados" in item.value for item in app.sidebar.markdown)
     assert {metric.label: int(metric.value) for metric in app.metric} == {
         "Incidentes registrados": len(events),
         "En revisión": sum(event["status"] == "En revisión" for event in events),

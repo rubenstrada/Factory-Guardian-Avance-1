@@ -8,7 +8,7 @@ import streamlit as st
 
 PAGES = {
     "overview": ("Vista general", "Seguimiento de incidentes, inspección visual y procedimientos de seguridad.", "dashboard"),
-    "assistant": ("Asistente", "Consulta el estado de un incidente, los antecedentes de una zona o una guía de seguridad.", "forum"),
+    "assistant": ("Chat de seguridad", "Consulta procedimientos, equipo de protección y antecedentes de incidentes.", "forum"),
     "visual": ("Inspección visual", "Adjunta una imagen del área que quieres revisar.", "photo_camera"),
     "incidents": ("Incidentes", "Filtra el registro por zona y estado.", "warning"),
     "guides": ("Procedimientos", "Busca una guía de seguridad por zona.", "description"),
@@ -19,7 +19,7 @@ def go_to(page):
     st.session_state["page"] = page
 
 
-def navigation(can_analyze_video, data_notice):
+def navigation(can_analyze_video):
     st.html(Path(__file__).with_name("dashboard.css"))
     pages = {
         **PAGES,
@@ -42,8 +42,6 @@ def navigation(can_analyze_video, data_notice):
                 type="primary" if current == route else "secondary",
                 on_click=go_to, args=(route,),
             )
-        with st.popover("Datos de muestra", icon=":material/info:", width="stretch"):
-            st.write(data_notice)
     title, subtitle, _ = pages[current]
     with st.container(key="page-heading", gap="xxsmall"):
         st.title(title, anchor=False)
@@ -142,7 +140,7 @@ def overview(knowledge, analyze):
         with workspace:
             st.subheader("Acciones rápidas", anchor=False)
             with st.container(key="shortcuts", horizontal=True):
-                for route, label in (("assistant", "Consultar al asistente"),
+                for route, label in (("assistant", "Abrir chat de seguridad"),
                                      ("visual", "Analizar una imagen"),
                                      ("guides", "Buscar un procedimiento"),
                                      ("video", "Revisar video")):
@@ -163,7 +161,7 @@ def overview(knowledge, analyze):
                     st.subheader("Incidentes por zona", anchor=False)
                     zone_chart({zone: by_zone[zone] for zone in knowledge["zones"]})
         with assistant.container(key="quick-assistant", gap="small"):
-            st.subheader(":material/smart_toy: Asistente de seguridad", anchor=False)
+            st.subheader(":material/search: Consulta del catálogo", anchor=False)
             st.write("Busca un incidente por ID o consulta una zona.")
             with st.form("quick-assistant-form", border=False):
                 message = st.text_input("Tu consulta", placeholder="Estado NM-001", max_chars=2000)

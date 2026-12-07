@@ -16,6 +16,7 @@ from web.dashboard import guides_page, incidents_page, navigation, overview
 from web.inspection import (
     STREAM_TYPE, read_inspection, show_quality, show_review_log, show_visual_evidence, supervisor_review,
 )
+from web.safety_chat import chat_workspace
 from web.youtube import youtube_reference
 
 DEMO = Path(__file__).resolve().parents[1] / "data/demo"
@@ -65,19 +66,16 @@ def show_result(data):
         st.write(f"Puntuación del modelo sin calibrar · {image['probability_uncalibrated']:.1%}")
 
 
-def image_workspace(visual_first=False):
+def image_workspace():
     with st.form("analysis", width=720):
-        if not visual_first:
-            message = st.text_input("Tu consulta", placeholder="Estado NM-001", max_chars=2000)
         upload = st.file_uploader(
-            "Imagen" if visual_first else "Imagen adjunta (opcional)",
+            "Imagen",
             type=["jpg", "jpeg", "png", "webp"],
             help="Adjunta un archivo JPEG, PNG o WebP de hasta 10 MB.",
         )
         use_sample = st.checkbox("Usar imagen de referencia", disabled=not SAMPLE.is_file())
-        if visual_first:
-            message = st.text_input("Consulta (opcional)", placeholder="Estado NM-001", max_chars=2000)
-        submitted = st.form_submit_button("Analizar imagen" if visual_first else "Enviar consulta", type="primary")
+        message = st.text_input("Consulta (opcional)", placeholder="Estado NM-001", max_chars=2000)
+        submitted = st.form_submit_button("Analizar imagen", type="primary")
     if submitted:
         st.session_state.pop("active-inspection", None)
         if upload is not None and use_sample:
@@ -278,11 +276,13 @@ def main():
                        initial_sidebar_state="auto")
     can_analyze_video = video_available()
     knowledge = load_knowledge()
-    workspace = navigation(can_analyze_video, knowledge["notice"])
+    workspace = navigation(can_analyze_video)
     if workspace == "overview":
         overview(knowledge, analyze)
-    elif workspace in {"visual", "assistant"}:
-        image_workspace(visual_first=workspace == "visual")
+    elif workspace == "assistant":
+        chat_workspace(api_url)
+    elif workspace == "visual":
+        image_workspace()
     elif workspace == "incidents":
         incidents_page(knowledge)
     elif workspace == "guides":

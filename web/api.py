@@ -8,6 +8,7 @@ from uuid import uuid4
 from flask import Flask, Response, g, jsonify, request
 
 from factory_guardian.agent import HybridAgent
+from factory_guardian.safety_chat import SafetyChat
 from factory_guardian.video import MAX_VIDEO_BYTES, ClipAnalyzer, GroundingDetector, video_model_path
 from factory_guardian.vision import MAX_IMAGE_BYTES
 
@@ -38,6 +39,7 @@ def create_app(agent=None, video_analyzer=DEFAULT_VIDEO):
     )
     app.logger.setLevel(logging.INFO)
     controller = agent if agent is not None else HybridAgent()
+    safety = SafetyChat(controller)
     if video_analyzer is DEFAULT_VIDEO:
         video_analyzer = load_video(app)
     video_slot = BoundedSemaphore(1)
@@ -68,7 +70,9 @@ def create_app(agent=None, video_analyzer=DEFAULT_VIDEO):
     def record_request(response):
         duration = (time.perf_counter() - g.started) * 1000
         response.headers["X-Request-ID"] = g.request_id
-        if response.mimetype != INSPECTION_STREAM and request.endpoint in {"health", "analyze", "analyze_video"}:
+        if response.mimetype != INSPECTION_STREAM and request.endpoint in {
+            "health", "analyze", "analyze_video", "safety_chat",
+        }:
             app.logger.info("request=%s endpoint=%s http=%d ms=%.1f image=%s",
                             g.request_id, request.endpoint, response.status_code, duration,
                             g.get("image_status", "none"))
@@ -117,6 +121,17 @@ def create_app(agent=None, video_analyzer=DEFAULT_VIDEO):
             if not text.strip() and g.image_status in {"error", "unavailable"}:
                 return jsonify(result), 422 if g.image_status == "error" else 503
         return jsonify(result)
+
+    @app.post("/api/v1/safety-chat")
+    def safety_chat():
+        payload = request.get_json(silent=True)
+        message = payload.get("message") if isinstance(payload, dict) else None
+        if not isinstance(message, str) or not message.strip() or len(message) > 2000:
+            return jsonify(error="Escribe una pregunta de hasta 2,000 caracteres."), 400
+        context = payload.get("context")
+        if context is not None and (not isinstance(context, str) or len(context) > 64):
+            return jsonify(error="El tema de la conversación es inválido."), 400
+        return jsonify(safety.reply(message, context))
 
     @app.post("/api/v1/analyze-video")
     def analyze_video():

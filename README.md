@@ -15,11 +15,19 @@ python -m pip install -r requirements.txt
 python -m streamlit run streamlit_app.py
 ```
 
-La **Vista general** reúne los conteos del catálogo, el registro por zona y una consulta rápida. En **Asistente**, prueba `Estado NM-001`. En **Inspección visual**, adjunta un JPEG, PNG o WebP o marca **Usar imagen de referencia**. Las vistas de **Incidentes** y **Procedimientos** permiten filtrar el mismo catálogo que usa el asistente. El menú **Datos de muestra** indica la procedencia del catálogo. Las puntuaciones del modelo se consultan en **Detalles del análisis**.
+La **Vista general** reúne los conteos del catálogo, el registro por zona y una consulta rápida. En **Inspección visual**, adjunta un JPEG, PNG o WebP o marca **Usar imagen de referencia**. Las vistas de **Incidentes** y **Procedimientos** permiten filtrar el catálogo simulado documentado en el [reporte del Avance 1](docs/reporte.md). Las puntuaciones del modelo se consultan en **Detalles del análisis**.
 
 La interfaz llama a Flask por HTTP. Si `FACTORY_GUARDIAN_API_URL` está definida, usa ese servicio. De lo contrario, inicia Flask en un puerto local del mismo host con Waitress.
 
 La terminal del Avance 1 sigue disponible con `python -m factory_guardian.cli`. Para ejecutar Flask en `127.0.0.1:5000` de forma independiente usa `python -m web.api`. Flask publica `GET /health` y `POST /api/v1/analyze`. El segundo recibe JSON con `message` o formulario con `message` e `image`.
+
+## Chat de seguridad
+
+Escribe una pregunta sobre revisión de montacargas, cruces peatonales, EPP, estiba, derrames, señalización o reporte de incidentes. Por ejemplo, pregunta qué protección necesitas en el almacén y después quién la determina. Para el catálogo, prueba `Estado NM-001` o `Guía de Cruce C`.
+
+La recuperación usa coincidencias de términos y similitud TF-IDF de caracteres con un [catálogo de orientación y referencias oficiales](src/factory_guardian/safety_knowledge.json). Las respuestas muestran la norma y el apartado consultable. El chat puede pedir precisión cuando falta contexto. Las consultas de zonas, guías e IDs usan el agente híbrido existente. El historial se conserva en la sesión de Streamlit.
+
+`POST /api/v1/safety-chat` recibe JSON con `message` y un `context` opcional. Devuelve `reply`, `steps`, `source`, `urgent` y el `context` que el cliente puede reenviar en el siguiente turno.
 
 ## Inspección visual guiada
 

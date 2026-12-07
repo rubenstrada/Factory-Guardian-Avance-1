@@ -20,7 +20,7 @@ factory-guardian = "factory_guardian.cli:main"
 where = ["src"]
 
 [tool.setuptools.package-data]
-factory_guardian = ["knowledge.json"]
+factory_guardian = ["knowledge.json", "safety_knowledge.json"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
