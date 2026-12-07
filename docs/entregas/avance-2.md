@@ -29,6 +29,10 @@ python scripts/train_vision.py --images .cache/avance2/imagenes --results .cache
 
 La evaluación obtuvo 74,29 % de exactitud y 74,52 % de F1 macro en texto. En imagen obtuvo 65,76 % de exactitud, 66,32 % de precisión macro, 62,36 % de recall macro y 63,08 % de F1 macro. Las consultas son sintéticas y las escenas se agruparon por fotograma para separar entrenamiento, validación y prueba.
 
+## Decisiones y uso de herramientas
+
+Usé herramientas de IA para ordenar la preparación, apoyar la implementación y revisar las pruebas. Me apoyé en las predicciones guardadas para decidir qué mejorar. Los errores de ayuda me llevaron a plantear más ejemplos de esa intención y las omisiones de apilamiento reforzaron la necesidad de conservar la revisión humana. [Evaluación textual](../../artifacts/nlp_metrics.json) · [Evaluación visual](../../artifacts/vision_metrics.json)
+
 La consigna pide el informe en PDF. Sus figuras y el análisis de errores se apoyan en el manifiesto, las predicciones y la prueba conjunta enlazados aquí.
 
 Fuente académica `09_DESARROLLO_APLICACIONES_IA.md`, sección Avance de proyecto 2. FUENTE `curso_original/raw/api/assignments_page_0001_3c45ff1c4f8c.json`. [Consigna](https://cursos.tecmilenio.mx/courses/254558/assignments/4618659)

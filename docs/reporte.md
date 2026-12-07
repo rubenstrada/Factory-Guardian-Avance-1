@@ -32,7 +32,7 @@ Supervisores y personal de seguridad industrial que necesitan recuperar antecede
 
 ### Alcance
 
-El prototipo consulta información de solo lectura. Reconoce preguntas previstas, solicita reformular cuando falta una zona o un identificador y explica sus límites. Cada mensaje se procesa de manera independiente. Cámaras, alertas, registro de nuevos eventos y modelos de lenguaje quedan fuera de este avance.
+El asistente consulta información de solo lectura. Reconoce preguntas previstas y solicita reformular cuando falta una zona o un identificador. En el Avance 1, cada mensaje se procesa de manera independiente.
 
 ### Beneficios esperados
 
@@ -99,7 +99,7 @@ return Reply("consultar_eventos", f"{zone} tiene {count} {noun}.")
 
 El número se obtiene de los registros asociados con la zona. La respuesta no contiene una cifra fija que aparente consultar información. Este fragmento pertenece a una rama que previamente revisa si se reconoció la zona; el archivo completo, las reglas y los comandos de ejecución están en GitHub.
 
-El notebook se entrega en formato `.ipynb`, compatible con Google Colab (Google, s. f.). La evidencia disponible corresponde a ejecución local. El repositorio [Factory Guardian Avance 1](https://github.com/rubenstrada/Factory-Guardian-Avance-1) conserva la implementación, el notebook y las instrucciones para repetir las comprobaciones.
+El notebook se entrega en formato `.ipynb`, compatible con Google Colab (Google, s. f.). El repositorio conserva las [salidas de la ejecución local](../artifacts/notebook_execution/) y la [captura de la comprobación en Colab](../artifacts/colab/ejecucion_colab.jpg).
 
 ## 6. Realiza pruebas funcionales mediante, al menos, diez conversaciones distintas. Verifica el comportamiento del chatbot ante las intenciones definidas y conserva evidencias de ejecución.
 
@@ -122,7 +122,7 @@ El registro de ejecución conserva veinte mensajes aprobados y ninguno fallido. 
 
 ## 7. Analiza los resultados obtenidos e identifica las principales limitaciones de esta primera versión, así como posibles mejoras para las siguientes etapas del proyecto.
 
-Los resultados muestran que el prototipo responde conforme a los casos definidos. La consulta de Cruce C devuelve cuatro registros y la de Andén A devuelve cero porque recuperan contenidos distintos de la misma base. Esa diferencia comprueba la consulta; no permite comparar el riesgo de ambas zonas, porque el conjunto no mide exposición, frecuencia ni condiciones reales de operación.
+En las pruebas, la consulta de Cruce C devolvió cuatro registros y la de Andén A devolvió cero. Ambos conteos coinciden con el catálogo. Para comparar el riesgo de las zonas se necesitarían datos de exposición, frecuencia y condiciones de operación.
 
 Las conversaciones incompletas muestran otro aspecto importante. El asistente solicita la información necesaria antes de responder, pero el siguiente mensaje debe contener la pregunta completa. Esto simplifica el flujo y evita depender de un contexto implícito, aunque resulta menos cómodo que una conversación con memoria. La limitación debe considerarse al evaluar la experiencia de uso.
 
@@ -134,17 +134,15 @@ La siguiente mejora que priorizaría es probar consultas de usuarios y revisar c
 
 ## Conclusiones
 
-Mi conclusión es que la primera tarea de Factory Guardian no era incorporar todas las capacidades de la idea original, sino precisar una necesidad que pudiera atender y comprobar. El chatbot permite relacionar una pregunta con datos disponibles y reconocer cuándo falta información. Ese recorrido aporta una base concreta para las siguientes etapas.
+El Avance 1 me permitió comprobar que el asistente podía recuperar antecedentes del catálogo y pedir los datos necesarios cuando la consulta estaba incompleta. Esos casos fijaron las tareas que conservé al incorporar el clasificador de intenciones.
 
 Mantengo la distinción entre recuperar información y decidir sobre una situación de seguridad. Las pruebas permiten revisar el funcionamiento de las reglas; la utilidad para el usuario todavía requiere evaluarse en su contexto. Antes de ampliar el proyecto, revisaría si las consultas propuestas corresponden con lo que el supervisor realmente necesita y cómo mantiene actualizados sus antecedentes.
 
 ## Uso de herramientas
 
-La idea de Factory Guardian y el alcance que buscaba desarrollar partieron de mí. Primero planteé la necesidad del usuario y después acoté esta entrega a consultas sobre eventos, estados y una guía. Mi experiencia con un backend anterior, donde había concentrado demasiada lógica en `app.py`, influyó en la preferencia por una organización separada por responsabilidades.
+Utilicé herramientas de IA para comparar alternativas, apoyar los cambios de código y preparar el notebook y las pruebas. Definí el alcance a partir de tres tareas del supervisor: consultar los registros de una zona, buscar un estado por ID y encontrar una guía. Mi experiencia con un backend anterior influyó en la decisión de separar el catálogo, las reglas y las pruebas.
 
-Utilicé Codex para discutir alternativas, concretar las especificaciones en código y apoyar la revisión, la preparación del notebook y la documentación. También asistió en la ejecución de las pruebas, cuyos resultados y entorno quedan registrados en el repositorio. El trabajo se fue ajustando al alcance y a la forma de presentación que fui indicando.
-
-Mi responsabilidad sobre la entrega incluye comprender por qué cada consulta necesita determinados datos, de dónde sale la respuesta y qué límites tienen sus resultados. La nota metodológica ampliada de GitHub explica este proceso; el código y las evidencias permiten contrastar la explicación del documento con la implementación.
+Al revisar las conversaciones comprobé cuándo el asistente podía recuperar un dato y cuándo necesitaba pedir información. La [nota de decisiones y uso de herramientas](uso_de_ia.md) enlaza el código y las evidencias de esos casos.
 
 ## Referencias
 

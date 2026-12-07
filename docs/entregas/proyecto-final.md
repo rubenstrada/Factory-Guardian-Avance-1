@@ -28,6 +28,12 @@ Para verificar Flask como servicio independiente, inicia `python -m web.api` en 
 
 La inferencia visual se evaluó sobre escenas sintéticas. El seguimiento de una revisión queda en la sesión y admite descarga en JSON. El despliegue público base permite consultas e imágenes; la carga de MP4 requiere que esa instalación tenga el detector configurado.
 
+## Decisiones y uso de herramientas
+
+Cuando el supervisor recibe una categoría visual, necesita saber qué se alcanza a ver en la toma. Por eso incorporé el diagnóstico de calidad, el mapa de influencia y la opción de pedir otra imagen. En la prueba de Cruce C, la misma solicitud devolvió cuatro registros del catálogo y una categoría estimada para la imagen. [Verificación de la ejecución pública](../../artifacts/proyecto_final/cloudflare_2026-12-06.json)
+
+Utilicé herramientas de IA para comparar alternativas, apoyar cambios de código y revisar las pruebas. Definí el alcance a partir de las tareas del supervisor y de los resultados que podía comprobar. Un caso de prueba fue consultar una zona y adjuntar una imagen ilegible. El servicio conservó la respuesta textual y avisó del problema con el archivo. [Pruebas de la API](../../artifacts/application_verification.json)
+
 La entrega académica reúne el informe PDF de 15–20 cuartillas, el enlace de GitHub, el video de 5–10 minutos, la URL pública, el diagrama, las evidencias, las métricas y el plan de mejoras.
 
 Fuente académica `09_DESARROLLO_APLICACIONES_IA.md`, sección Proyecto Final. FUENTE `curso_original/raw/api/assignments_page_0001_3c45ff1c4f8c.json`. [Consigna](https://cursos.tecmilenio.mx/courses/254558/assignments/4618661)

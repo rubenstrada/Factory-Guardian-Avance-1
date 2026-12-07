@@ -1,6 +1,6 @@
 # Guía técnica de Factory Guardian
 
-Esta guía explica cómo está organizado el prototipo y cómo repetir sus comprobaciones. El [reporte metodológico](reporte.md) desarrolla el problema y las decisiones; aquí sigo el recorrido entre la entrada del usuario, las reglas y la respuesta.
+Esta guía explica cómo está organizado el asistente del Avance 1 y cómo repetir sus comprobaciones. El [reporte metodológico](reporte.md) desarrolla el problema y las decisiones del proyecto.
 
 ## Responsabilidades
 
@@ -154,4 +154,4 @@ El evaluador registra la intención y el texto reales, los fragmentos ausentes y
 | [Resultados locales del notebook](../artifacts/notebook_execution/artifacts/conversations.json) | Evaluación producida al ejecutar sus celdas. |
 | [Registro de pruebas durante el desarrollo](../artifacts/tdd_log.md) | Fallos previos y comprobaciones posteriores. |
 
-La evidencia conservada registra 26 pruebas aprobadas y diez sesiones con veinte mensajes: veinte cumplieron las expectativas y ninguno falló. Estos resultados describen los casos definidos para el prototipo de reglas. El [uso de IA](uso_de_ia.md) explica la asistencia recibida durante el desarrollo y las comprobaciones.
+La evidencia registra 26 pruebas aprobadas y diez conversaciones con veinte turnos aprobados. Los resultados corresponden a los casos de prueba del chatbot de reglas. La [nota de decisiones y uso de herramientas](uso_de_ia.md) explica cómo se eligieron y revisaron esos casos.
