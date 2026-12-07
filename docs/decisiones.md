@@ -8,7 +8,7 @@ Decidí concentrarme en consultas de solo lectura sobre registros ficticios y un
 
 ## Reglas y procesamiento del texto
 
-El prototipo utiliza Python 3.10+ y NLTK para tokenizar los mensajes. Las reglas identifican ocho intenciones: saludo, ayuda, alcance, consulta de eventos, consulta de estado, consulta de procedimiento, despedida y mensaje no reconocido. Este alcance no requiere entrenar un modelo ni utilizar un servicio externo.
+El asistente del Avance 1 utiliza Python 3.10+ y NLTK para tokenizar los mensajes. Las reglas distinguen saludos, ayuda, preguntas de alcance, eventos por zona, estados por ID, guías, despedidas y consultas no reconocidas.
 
 Una consulta útil tiene prioridad sobre el saludo que pueda acompañarla. Si falta una zona o un ID necesario, el chatbot pide reformular la pregunta completa. Cada mensaje se interpreta por separado, para que el comportamiento pueda seguirse sin depender de un contexto conversacional implícito.
 

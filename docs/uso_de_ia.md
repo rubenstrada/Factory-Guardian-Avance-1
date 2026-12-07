@@ -1,17 +1,17 @@
-# Cómo comprendí el problema y utilicé la inteligencia artificial
+# Decisiones del Avance 1 y uso de herramientas
 
-Propuse Factory Guardian a partir de una idea de hackathon relacionada con la interacción entre peatones y montacargas. Antes de pensar en las herramientas, necesitaba definir qué parte de ese problema podía atender en este avance y qué información tendría que consultar un supervisor. La idea completa contempla más capacidades; para esta entrega elegí concentrarme en un chatbot de consultas por reglas, de acuerdo con las instrucciones.
+Factory Guardian surgió de una idea de hackathon sobre la interacción entre peatones y montacargas. En el primer avance elegí atender las preguntas que el supervisor necesita resolver antes de revisar una situación. El asistente permite saber qué se registró en una zona, cuál es el estado de un incidente y qué guía está disponible.
 
-El problema que abordé fue recuperar antecedentes y orientaciones sin revisar manualmente toda una base. De ahí se desprenden las consultas del prototipo: contar los registros de una zona, revisar el estado de un identificador y recuperar la guía asociada. Estas funciones muestran un recorrido concreto entre la necesidad del usuario y la información disponible. Un conteo o un estado registrado no permite concluir que una zona sea segura; por eso el chatbot mantiene un alcance informativo y de solo lectura.
+## Alcance y arquitectura
 
-La organización también responde a mi experiencia anterior. En un backend de ERP había concentrado demasiada lógica en archivos como `app.py`, lo que dificultaba encontrar responsabilidades. Para este proyecto mantuve la preferencia por separar el comportamiento del chatbot, los datos, las formas de ejecución y las pruebas. Al mismo tiempo, pedí limitar el desarrollo a lo necesario para la actividad, sin convertir este avance en toda la plataforma de Factory Guardian.
+La experiencia con un backend de ERP, donde había concentrado demasiada lógica en `app.py`, influyó en cómo organicé el proyecto. Separé las reglas, el catálogo, las formas de ejecutar el chatbot y las pruebas. Así la terminal y el notebook pueden consultar los mismos datos mediante la misma lógica.
 
-En el código, `respond` recibe una consulta y devuelve su intención y respuesta. `normalize` permite comparar texto sin depender de mayúsculas o tildes; `tokenize` utiliza NLTK para obtener las unidades que revisan las reglas. El conocimiento está en un JSON separado y los conteos se calculan sobre sus registros. Esa separación permite explicar de dónde sale una respuesta y qué cambiaría si se actualizara la base, sin confundir datos con frases escritas de antemano.
+## Pruebas y resultados
 
-Las consultas incompletas necesitan un tratamiento distinto de las consultas válidas sin resultados. Si falta la zona o el identificador, el chatbot pide una pregunta completa. Si una zona conocida no tiene registros, devuelve cero. Las consultas tienen prioridad sobre un saludo que las acompañe, de modo que «Hola, eventos en Cruce C» no termine únicamente en una bienvenida. Estos comportamientos se comprueban en los casos de prueba y permiten revisar los límites de las reglas.
+Un caso que orientó las pruebas fue la diferencia entre una consulta sin zona y una consulta por una zona sin registros. En la primera, el asistente pide completar la pregunta. En la segunda, puede devolver un conteo de cero. Comparé ambos resultados con el catálogo para comprobar que el asistente respondía según la información disponible. [Transcripciones](../artifacts/conversations.md)
 
-Utilicé Codex para discutir alternativas, concretar mis especificaciones en código, revisar la implementación, preparar y ejecutar las pruebas, construir el notebook y apoyar la redacción. Fui indicando el alcance, la organización y el estilo de la entrega a partir de lo que buscaba desarrollar. Mi aportación fue plantear la solución y relacionarla con el problema y la actividad; Codex apoyó su traducción a una implementación y su comprobación técnica.
+Los casos se ejecutaron sobre registros simulados. Los conteos y estados describen lo que contiene el catálogo. Para evaluar su utilidad en una planta habría que probar consultas de usuarios y trabajar con información autorizada.
 
-La evidencia conserva las entradas, las respuestas esperadas, las salidas obtenidas y el entorno de ejecución. Las comprobaciones se ejecutaron localmente con asistencia de Codex; el notebook está preparado para abrirse en Google Colab. Los datos y la guía son demostrativos, no información operativa de una planta. Las pruebas permiten comprobar los casos definidos, pero no demuestran comprensión general del lenguaje ni validación industrial.
+## Uso de herramientas
 
-Mi responsabilidad es poder explicar ese recorrido, justificar el alcance elegido y reconocer lo que esta versión todavía no resuelve. Para ampliar el proyecto haría falta validar las consultas con usuarios y contar con información autorizada antes de añadir capacidades de mayor impacto.
+Utilicé herramientas de IA para comparar alternativas, apoyar la implementación y preparar el notebook y las pruebas. Definí el alcance a partir de las consultas del supervisor y utilicé los resultados de ejecución para revisar cómo se resolvía cada caso. [Informe metodológico](reporte.md) · [Guía técnica](guia_tecnica.md)
