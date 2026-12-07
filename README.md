@@ -15,7 +15,7 @@ python -m pip install -r requirements.txt
 python -m streamlit run streamlit_app.py
 ```
 
-La **Vista general** reúne los conteos del catálogo, el registro por zona y una consulta rápida. En **Asistente IA**, prueba `Estado NM-001`. En **Inspección visual**, adjunta un JPEG, PNG o WebP o marca **Usar escena de demostración**. Las vistas de **Incidentes** y **Procedimientos** permiten filtrar el mismo catálogo que usa el asistente.
+La **Vista general** reúne los conteos del catálogo, el registro por zona y una consulta rápida. En **Asistente**, prueba `Estado NM-001`. En **Inspección visual**, adjunta un JPEG, PNG o WebP o marca **Usar imagen de referencia**. Las vistas de **Incidentes** y **Procedimientos** permiten filtrar el mismo catálogo que usa el asistente. El menú **Datos de muestra** indica la procedencia del catálogo. Las puntuaciones del modelo se consultan en **Detalles del análisis**.
 
 La interfaz llama a Flask por HTTP. Si `FACTORY_GUARDIAN_API_URL` está definida, usa ese servicio. De lo contrario, inicia Flask en un puerto local del mismo host con Waitress.
 
@@ -23,7 +23,7 @@ La terminal del Avance 1 sigue disponible con `python -m factory_guardian.cli`. 
 
 ## Revisión de video
 
-En **Referencia de YouTube** puedes pegar el enlace de un video, elegir el inicio y un fin opcional con el formato `m:ss` y abrir el tramo. El reproductor permite consultar el pasaje y el enlace **Abrir en YouTube** vuelve al inicio elegido. En una instalación con el detector, este formulario aparece en **Revisión de video**, junto a la carga del clip autorizado.
+En **Videos de referencia** puedes pegar el enlace de un video, elegir el inicio y un fin opcional con el formato `m:ss` y abrir el tramo. El enlace **Ver en YouTube desde el inicio indicado** abre el video en el momento elegido. En una instalación con el detector, este formulario aparece en **Revisión de video**, junto a la carga del clip autorizado.
 
 Sube un MP4 de hasta 20 segundos o usa el clip de capacitación. La aplicación señala intervalos de proximidad aparente, con marcas de tiempo y fotogramas anotados. El seguimiento usa detección de personas y montacargas, y criterios geométricos en píxeles.
 

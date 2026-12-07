@@ -52,9 +52,8 @@ class FactoryGuardianBot:
         return next(iter(self.matching_zones(tokens)), None)
 
     def _ask_zone(self):
-        return ("Escribe la consulta completa con una zona válida: "
-                + ", ".join(self.knowledge["zones"])
-                + ". La zona está ausente o no se reconoce. No conservo contexto entre mensajes.")
+        zones = ", ".join(self.knowledge["zones"])
+        return f"Vuelve a enviar la consulta completa con una zona del catálogo ({zones})."
 
     def respond(self, text: str) -> Reply:
         """Resuelve primero las consultas útiles; después ayuda, cierre y saludo."""
@@ -65,44 +64,42 @@ class FactoryGuardianBot:
 
         if words & {"alcance", "camara", "camaras", "llm", "alerta", "alertas",
                     "registrar", "guardar", "detectar"}:
-            return Reply("alcance", "Este avance ofrece solo consultas sobre una base de ejemplo. "
-                         "No conecto cámaras, no envío alertas, no registro eventos y no uso un LLM. "
-                         "No sustituyo la revisión humana.")
+            return Reply("alcance", "Puedes consultar incidentes por zona, verificar su estado y buscar procedimientos. "
+                         "Las cámaras en vivo, las alertas automáticas y el registro de incidentes "
+                         "no están disponibles desde el asistente.")
 
         if identifier or words & {"estado", "estatus"}:
             if identifier is None:
-                return Reply("consultar_estado", "Indica el ID completo en la consulta, por ejemplo: "
-                             "¿Cuál es el estado de NM-001? No conservo contexto entre mensajes.")
+                return Reply("consultar_estado", "Incluye el ID completo del incidente. Por ejemplo, «Estado NM-001».")
             event_id = "NM-" + identifier.group(1)
             event = next((item for item in self.knowledge["events"] if item["id"] == event_id), None)
             if event is None:
-                return Reply("consultar_estado", f"El ID {event_id} no existe en la base de conocimiento.")
-            return Reply("consultar_estado", f"{event_id}: {event['status']}. Zona: {event['zone']}.")
+                return Reply("consultar_estado", f"El incidente {event_id} no aparece en el registro. Revisa el ID.")
+            return Reply("consultar_estado", f"El incidente {event_id} figura como «{event['status']}» en {event['zone']}.")
 
         if words & {"procedimiento", "procedimientos", "guia", "guias"}:
             if zone is None:
                 return Reply("consultar_procedimiento", self._ask_zone())
             guide = next((item for item in self.knowledge["guides"] if item["zone"] == zone), None)
             if guide is None:
-                return Reply("consultar_procedimiento", f"No hay guía demostrativa para {zone}. "
-                             "Consulta el procedimiento aprobado con el responsable de seguridad.")
-            return Reply("consultar_procedimiento", guide["text"])
+                return Reply("consultar_procedimiento", f"No hay guía registrada para {zone}. "
+                             "Solicita el procedimiento vigente al responsable de seguridad.")
+            return Reply("consultar_procedimiento", f"{guide['id']} · {zone}. {guide['text']}")
 
         if words & {"evento", "eventos", "incidente", "incidentes", "near", "miss", "cuantos", "cuantas"}:
             if zone is None:
                 return Reply("consultar_eventos", self._ask_zone())
             count = sum(item["zone"] == zone for item in self.knowledge["events"])
-            noun = "registro disponible" if count == 1 else "registros disponibles"
-            return Reply("consultar_eventos", f"{zone} tiene {count} {noun}.")
+            noun = "registro" if count == 1 else "registros"
+            return Reply("consultar_eventos", f"{zone} tiene {count} {noun} de incidentes.")
 
         if words & {"ayuda", "opciones", "consultas"}:
-            return Reply("ayuda", "Puedo consultar eventos por zona, el estado de un ID y una guía demostrativa. "
-                         "Ejemplos: 'Eventos en Cruce C', 'Estado NM-001', 'Guía de Cruce C'. "
-                         "Envía cada consulta completa.")
+            return Reply("ayuda", "Consulta incidentes por zona, verifica su estado o busca una guía. "
+                         "Prueba «Incidentes en Cruce C», «Estado NM-001» o «Guía de Cruce C».")
         if words & {"adios", "hasta", "salir", "chau"}:
-            return Reply("despedida", "Hasta luego. Las consultas de esta demostración no sustituyen la revisión humana.")
+            return Reply("despedida", "Hasta luego.")
         if words & {"hola", "buenos", "buenas", "saludos"}:
-            return Reply("saludo", "Hola, soy Factory Guardian. Consulto una base de ejemplo por reglas. "
-                         "Escribe 'ayuda' para conocer las consultas disponibles.")
-        return Reply("no_reconocida", "No reconozco esa consulta. Escribe 'ayuda' y reformula la pregunta completa "
-                     "con la zona o el ID correspondiente.")
+            return Reply("saludo", "Soy el asistente de Factory Guardian. Puedo ayudarte a consultar incidentes y procedimientos. "
+                         "Prueba con «Estado NM-001» o «Incidentes en Cruce C».")
+        return Reply("no_reconocida", "No reconozco esa consulta. Incluye una zona o el ID del incidente. "
+                     "Escribe «ayuda» para ver ejemplos.")

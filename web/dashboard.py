@@ -7,11 +7,11 @@ import streamlit as st
 
 
 PAGES = {
-    "overview": ("Vista general", "Consulta incidentes y accede a las herramientas de seguridad.", "dashboard"),
-    "assistant": ("Asistente IA", "Consulta el estado de un incidente, los antecedentes o una guía por zona.", "forum"),
-    "visual": ("Inspección visual", "Clasifica una escena de almacén a partir de una imagen.", "photo_camera"),
-    "incidents": ("Incidentes", "Consulta el registro de incidentes por zona y estado.", "warning"),
-    "guides": ("Procedimientos", "Consulta las guías disponibles para cada zona.", "description"),
+    "overview": ("Vista general", "Seguimiento de incidentes, inspección visual y procedimientos de seguridad.", "dashboard"),
+    "assistant": ("Asistente", "Consulta el estado de un incidente, los antecedentes de una zona o una guía de seguridad.", "forum"),
+    "visual": ("Inspección visual", "Adjunta una imagen del área que quieres revisar.", "photo_camera"),
+    "incidents": ("Incidentes", "Filtra el registro por zona y estado.", "warning"),
+    "guides": ("Procedimientos", "Busca una guía de seguridad por zona.", "description"),
 }
 
 
@@ -19,13 +19,14 @@ def go_to(page):
     st.session_state["page"] = page
 
 
-def navigation(can_analyze_video):
+def navigation(can_analyze_video, data_notice):
     st.html(Path(__file__).with_name("dashboard.css"))
     pages = {
         **PAGES,
         "video": (
-            "Revisión de video" if can_analyze_video else "Referencia de YouTube",
-            "Abre un video desde el minuto que quieres revisar.",
+            "Revisión de video" if can_analyze_video else "Videos de referencia",
+            "Revisa un tramo de YouTube o analiza un clip MP4." if can_analyze_video
+            else "Selecciona el tramo de YouTube que quieres revisar.",
             "smart_display",
         ),
     }
@@ -41,6 +42,8 @@ def navigation(can_analyze_video):
                 type="primary" if current == route else "secondary",
                 on_click=go_to, args=(route,),
             )
+        with st.popover("Datos de muestra", icon=":material/info:", width="stretch"):
+            st.write(data_notice)
     title, subtitle, _ = pages[current]
     with st.container(key="page-heading", gap="xxsmall"):
         st.title(title, anchor=False)
@@ -50,7 +53,7 @@ def navigation(can_analyze_video):
 
 def incident_table(events):
     if not events:
-        st.info("Sin incidentes para esta selección.")
+        st.info("Sin incidentes para los filtros seleccionados. Cambia la zona o el estado para ampliar la búsqueda.")
         return
     st.dataframe(
         {
@@ -106,7 +109,7 @@ def guides_page(knowledge):
             st.subheader(f"{guide['id']} · {guide['zone']}", anchor=False)
             st.write(guide["text"])
     if not guides:
-        st.info("Sin procedimientos para esta selección.")
+        st.info("Sin guías registradas para esta zona. Selecciona otra zona para consultar el catálogo.")
 
 
 def zone_chart(counts):
@@ -137,7 +140,7 @@ def overview(knowledge, analyze):
     with st.container(key="overview-workspaces"):
         workspace, assistant = st.columns([2.55, 1])
         with workspace:
-            st.subheader("¿Qué necesitas hacer?", anchor=False)
+            st.subheader("Acciones rápidas", anchor=False)
             with st.container(key="shortcuts", horizontal=True):
                 for route, label in (("assistant", "Consultar al asistente"),
                                      ("visual", "Analizar una imagen"),
@@ -160,8 +163,8 @@ def overview(knowledge, analyze):
                     st.subheader("Incidentes por zona", anchor=False)
                     zone_chart({zone: by_zone[zone] for zone in knowledge["zones"]})
         with assistant.container(key="quick-assistant", gap="small"):
-            st.subheader(":material/smart_toy: Asistente rápido", anchor=False)
-            st.write("Consulta el estado de un incidente o pregunta por una guía.")
+            st.subheader(":material/smart_toy: Asistente de seguridad", anchor=False)
+            st.write("Busca un incidente por ID o consulta una zona.")
             with st.form("quick-assistant-form", border=False):
                 message = st.text_input("Tu consulta", placeholder="Estado NM-001", max_chars=2000)
                 send = st.form_submit_button("Consultar", type="primary", width="stretch",
@@ -171,6 +174,6 @@ def overview(knowledge, analyze):
                     st.session_state["quick-assistant-result"] = analyze(message)
                 else:
                     st.session_state.pop("quick-assistant-result", None)
-                    st.warning("Escribe una consulta.")
+                    st.warning("Escribe la consulta que quieres enviar al asistente.")
             if result := st.session_state.get("quick-assistant-result"):
                 st.markdown(result["text"]["reply"])

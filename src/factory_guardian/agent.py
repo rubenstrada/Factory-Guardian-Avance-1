@@ -42,7 +42,7 @@ class HybridAgent:
         if len(zones) > 1:
             return {
                 "intent": "zona_ambigua",
-                "reply": f"Encontré estas zonas: {', '.join(zones)}. Escribe cuál quieres consultar primero.",
+                "reply": f"La consulta menciona varias zonas ({', '.join(zones)}). Consulta una zona a la vez.",
                 "source": "validacion",
                 "ml_intent": learned,
             }
@@ -67,12 +67,15 @@ class HybridAgent:
             result["image"] = {"status": "error", "message": str(exc)}
             return result
         if self.vision is None:
-            result["image"] = {"status": "unavailable", "message": "Clasificador visual pendiente de disponibilidad."}
+            result["image"] = {
+                "status": "unavailable",
+                "message": "La inspección visual no está disponible en este momento. Intenta de nuevo más tarde.",
+            }
             return result
 
         result["image"] = {"status": "ok", **self.vision.predict(image)}
         if result["image"]["label"] == "safe":
-            result["image"]["warning"] = "Se requiere revisión de la escena. Esta categoría no confirma condiciones de seguridad."
+            result["image"]["warning"] = "Verifica las condiciones de seguridad en sitio antes de cerrar la inspección."
         category = result["image"]["label_es"]
         result["summary"] = f"Categoría visual estimada: {category}."
         if text.strip():

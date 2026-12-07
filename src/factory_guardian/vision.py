@@ -8,11 +8,11 @@ MAX_IMAGE_BYTES = 10 * 1024 * 1024
 MAX_PIXELS = 20_000_000
 FORMATS = {"JPEG", "PNG", "WEBP"}
 SPANISH_LABELS = {
-    "forklift_violation": "Operación de montacargas fuera de norma",
-    "improper_stacking": "Apilamiento inadecuado",
-    "obstacle": "Obstáculo en el pasillo",
-    "safe": "Sin anomalía de las categorías entrenadas",
-    "spill": "Derrame",
+    "forklift_violation": "Posible maniobra insegura de montacargas",
+    "improper_stacking": "Posible apilamiento inadecuado",
+    "obstacle": "Posible obstáculo en el pasillo",
+    "safe": "Sin hallazgos en las categorías evaluadas",
+    "spill": "Posible derrame",
 }
 
 
@@ -22,17 +22,17 @@ class VisionUnavailable(RuntimeError):
 
 def decode_image(image_bytes):
     if len(image_bytes) > MAX_IMAGE_BYTES:
-        raise ValueError("La imagen supera 10 MiB.")
+        raise ValueError("Adjunta una imagen de hasta 10 MB.")
     try:
         with Image.open(BytesIO(image_bytes), formats=sorted(FORMATS)) as image:
             if image.width * image.height > MAX_PIXELS:
-                raise ValueError("La imagen supera 20 megapíxeles.")
+                raise ValueError("Reduce la resolución de la imagen a 20 megapíxeles o menos.")
             rgb = ImageOps.exif_transpose(image).convert("RGB")
             if all(high - low <= 2 for low, high in rgb.resize((64, 64)).getextrema()):
-                raise ValueError("Imagen no evaluable: la escena se ve uniforme.")
+                raise ValueError("Imagen no evaluable. Adjunta otra imagen en la que se distinga la zona.")
             return rgb
     except (OSError, Image.DecompressionBombError) as exc:
-        raise ValueError("Imagen inválida. Envía un JPEG, PNG o WebP válido.") from exc
+        raise ValueError("No se pudo abrir la imagen. Guarda el archivo como JPEG, PNG o WebP e inténtalo de nuevo.") from exc
 
 
 def input_transform():
@@ -73,5 +73,5 @@ class VisionClassifier:
             "label": label,
             "label_es": SPANISH_LABELS.get(label, label),
             "probability_uncalibrated": round(float(confidence), 4),
-            "warning": "Estimación de una categoría visual. Toda decisión operativa requiere revisión humana.",
+            "warning": "Confirma el hallazgo en sitio antes de tomar una decisión.",
         }

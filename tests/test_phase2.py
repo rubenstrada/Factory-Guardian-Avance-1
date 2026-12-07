@@ -49,7 +49,7 @@ def test_agent_fallback_without_vision_model():
     output = agent.analyze("Estado NM-001", image_bytes=sample.getvalue())
     assert output["text"]["intent"] == "consultar_estado"
     assert output["image"]["status"] == "unavailable"
-    assert "pendiente" in output["image"]["message"]
+    assert "Intenta de nuevo más tarde" in output["image"]["message"]
 
 
 def test_agent_with_fitted_text_model():

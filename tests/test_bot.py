@@ -16,12 +16,12 @@ def make_bot(knowledge_path=None):
 
 
 @pytest.mark.parametrize("text,intent,fragments", [
-    ("Hola", "saludo", ["Factory Guardian", "base de ejemplo"]),
-    ("Ayuda", "ayuda", ["eventos", "estado", "guía"]),
-    ("¿Cuál es tu alcance?", "alcance", ["solo consultas", "base de ejemplo"]),
+    ("Hola", "saludo", ["Factory Guardian", "incidentes", "procedimientos"]),
+    ("Ayuda", "ayuda", ["incidentes", "estado", "guía"]),
+    ("¿Cuál es tu alcance?", "alcance", ["consultar incidentes", "cámaras en vivo"]),
     ("¿Cuántos near-miss hay en Cruce C?", "consultar_eventos", ["4 registros", "Cruce C"]),
     ("Estado NM-001", "consultar_estado", ["NM-001", "Abierto"]),
-    ("Procedimiento Cruce C", "consultar_procedimiento", ["G-01", "demostrativa", "no sustituye"]),
+    ("Procedimiento Cruce C", "consultar_procedimiento", ["G-01", "señalización", "procedimiento vigente"]),
     ("Adiós", "despedida", ["Hasta luego"]),
     ("¿Qué clima hará mañana?", "no_reconocida", ["No reconozco", "ayuda"]),
 ])
@@ -54,7 +54,7 @@ def test_valid_empty_zone_returns_zero_not_unknown(text, fragment):
 def test_unknown_identifier_is_explicit_not_an_invented_status():
     reply = make_bot().respond("Estado NM-999")
     assert reply.intent == "consultar_estado"
-    assert "NM-999" in reply.text and "no existe" in reply.text
+    assert "NM-999" in reply.text and "no aparece en el registro" in reply.text
 
 
 @pytest.mark.parametrize("text,intent,fragment", [

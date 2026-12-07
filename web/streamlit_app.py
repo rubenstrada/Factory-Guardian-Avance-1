@@ -41,53 +41,49 @@ def api_url():
 def show_result(data):
     text, image = data["text"], data["image"]
     if text["intent"] != "sin_texto":
-        st.subheader("Respuesta del asistente")
+        st.subheader("Respuesta del asistente", anchor=False)
         st.write(text["reply"])
-        method = {
-            "reglas": "Consulta por reglas",
-            "ml_con_validacion_de_entidad": "Clasificación de intención y zona validada",
-            "fallback": "Solicitud de reformulación",
-            "validacion": "Consulta por confirmar",
-        }
-        st.caption(method.get(text["source"], text["source"]))
     if image is None:
         return
-    st.subheader("Clasificación de la imagen")
+    st.subheader("Resultado de la inspección", anchor=False)
     if image["status"] != "ok":
         st.warning(image["message"])
         return
-    st.write(image["label_es"])
-    st.caption(f"Puntuación del modelo, sin calibrar: {image['probability_uncalibrated']:.1%}.")
+    st.markdown(f"**{image['label_es']}**")
     if image["label"] == "safe":
         st.warning(image["warning"])
     else:
         st.caption(image["warning"])
+    with st.expander("Detalles del análisis"):
+        st.write(f"Puntuación del modelo sin calibrar · {image['probability_uncalibrated']:.1%}")
 
 
 def image_workspace(visual_first=False):
     with st.form("analysis", width=720):
         if not visual_first:
-            message = st.text_input("Consulta", placeholder="Estado NM-001", max_chars=2000)
-        upload = st.file_uploader("Imagen", type=["jpg", "jpeg", "png", "webp"])
-        use_sample = st.checkbox("Usar escena de demostración", disabled=not SAMPLE.is_file())
-        if SAMPLE.is_file():
-            st.caption("Escena sintética de Jaskirat Singh Sohal, CC BY 4.0.")
+            message = st.text_input("Tu consulta", placeholder="Estado NM-001", max_chars=2000)
+        upload = st.file_uploader(
+            "Imagen" if visual_first else "Imagen adjunta (opcional)",
+            type=["jpg", "jpeg", "png", "webp"],
+            help="Adjunta un archivo JPEG, PNG o WebP de hasta 10 MB.",
+        )
+        use_sample = st.checkbox("Usar imagen de referencia", disabled=not SAMPLE.is_file())
         if visual_first:
             message = st.text_input("Consulta (opcional)", placeholder="Estado NM-001", max_chars=2000)
-        submitted = st.form_submit_button("Analizar", type="primary")
+        submitted = st.form_submit_button("Analizar imagen" if visual_first else "Enviar consulta", type="primary")
     if not submitted:
         return
     if upload is not None and use_sample:
-        st.warning("Elige la imagen adjunta o la escena de demostración.")
+        st.warning("Para usar tu imagen, desmarca «Usar imagen de referencia».")
         return
     if not message.strip() and upload is None and not use_sample:
-        st.warning("Escribe una consulta o selecciona una imagen.")
+        st.warning("Para continuar, escribe una consulta o selecciona una imagen.")
         return
 
     files = None
     if upload is not None:
         if upload.size > 10 * 1024 * 1024:
-            st.error("La imagen supera 10 MiB.")
+            st.error("Adjunta una imagen de hasta 10 MB.")
             return
         files = {"image": (upload.name, upload.getvalue(), upload.type)}
     elif use_sample:
@@ -97,12 +93,13 @@ def image_workspace(visual_first=False):
     if data is not None:
         show_result(data)
         if files and data["image"] and data["image"]["status"] == "ok":
-            st.image(files["image"][1], caption="Imagen analizada", width=480)
+            caption = "Imagen sintética de referencia · Jaskirat Singh Sohal · CC BY 4.0" if use_sample else "Imagen analizada"
+            st.image(files["image"][1], caption=caption, width=480)
 
 
 def analyze(message, files=None):
     try:
-        with st.spinner("Procesando la solicitud…"):
+        with st.spinner("Preparando el resultado…"):
             response = requests.post(
                 f"{api_url()}/api/v1/analyze", data={"message": message},
                 files=files, timeout=(5, 30),
@@ -110,32 +107,32 @@ def analyze(message, files=None):
             data = response.json()
         if not isinstance(data, dict):
             raise ValueError
-        if not response.ok:
-            st.error(data.get("error", "El servicio no pudo completar el análisis."))
+        if "error" in data or (not response.ok and not data.get("image")):
+            st.error(data.get("error", "No se pudo completar el análisis. Intenta de nuevo."))
             return None
         if not isinstance(data["text"]["reply"], str):
             raise ValueError
         return data
     except requests.Timeout:
-        st.error("El análisis tardó demasiado. Intenta otra vez.")
+        st.error("El análisis superó el tiempo de espera. Intenta de nuevo.")
     except requests.RequestException:
-        st.error("El servicio de análisis no está disponible. Intenta otra vez.")
+        st.error("No se pudo conectar con el servicio de análisis. Intenta de nuevo.")
     except (TypeError, KeyError, ValueError):
-        st.error("El servicio devolvió una respuesta inesperada.")
+        st.error("No se pudo mostrar el resultado. Intenta de nuevo.")
     return None
 
 
 def show_clip(clip, result):
     st.video(clip, format="video/mp4")
     frames, people, forklifts, intervals = st.columns(4)
-    frames.metric("Fotogramas", result["sampled_frames"])
+    frames.metric("Fotogramas revisados", result["sampled_frames"])
     people.metric("Con personas", result["people_frames"])
     forklifts.metric("Con montacargas", result["forklift_frames"])
     intervals.metric("Tramos sugeridos", result["interval_count"])
     st.caption(result["warning"])
 
     if not result["intervals"]:
-        st.info("El análisis no marcó tramos en los fotogramas muestreados. Puedes revisar el clip completo.")
+        st.info("Sin tramos sugeridos. Reproduce el clip completo para revisar lo ocurrido.")
 
     labels = {"approach_in_image": "Acercamiento aparente", "close_in_image": "Proximidad aparente"}
     report = {**result, "intervals": []}
@@ -147,13 +144,10 @@ def show_clip(clip, result):
                 b64decode(interval["jpeg_base64"]),
                 caption=f"Fotograma de referencia en {evidence:.2f} s", width="stretch",
             )
-            st.caption(
-                f"Evidencia de referencia: {interval['samples']} fotogramas consecutivos. "
-                f"Coincidencias agrupadas en el tramo: {interval['pair_runs']}."
-            )
+            st.caption(f"{interval['samples']} fotogramas consecutivos · {interval['pair_runs']} coincidencias en el tramo")
         report["intervals"].append({k: v for k, v in interval.items() if k != "jpeg_base64"})
     st.download_button(
-        "Descargar resultados", json.dumps(report, ensure_ascii=False, indent=2),
+        "Descargar informe", json.dumps(report, ensure_ascii=False, indent=2),
         file_name="revision_factory_guardian.json", mime="application/json",
     )
 
@@ -162,8 +156,8 @@ def youtube_workspace():
     with st.form("youtube_reference"):
         url = st.text_input("Enlace de YouTube", placeholder="https://youtu.be/…", max_chars=2048)
         first, last = st.columns(2)
-        start = first.text_input("Desde (m:ss)", value="0:00", max_chars=8)
-        end = last.text_input("Hasta (m:ss, opcional)", placeholder="0:20", max_chars=8)
+        start = first.text_input("Inicio (m:ss)", value="0:00", max_chars=8)
+        end = last.text_input("Fin (opcional, m:ss)", placeholder="0:20", max_chars=8)
         submitted = st.form_submit_button("Abrir tramo", type="primary")
 
     if submitted:
@@ -177,25 +171,28 @@ def youtube_workspace():
         reference = st.session_state["youtube_preview"]
         # Only the validated video ID and integer timestamps reach the embedded player.
         st.iframe(reference.embed_url, height=390, alt="Reproductor de YouTube")
-        st.link_button("Abrir en YouTube desde el inicio elegido", reference.watch_url)
+        st.link_button("Ver en YouTube desde el inicio indicado", reference.watch_url)
 
 
 def clip_workspace():
     from factory_guardian.video import MAX_SECONDS, MAX_VIDEO_BYTES
 
-    st.caption("Revisa acercamientos aparentes entre personas y montacargas en un clip grabado.")
+    st.caption("Localiza tramos con posibles acercamientos entre peatones y montacargas.")
     with st.form("clip"):
-        clip = st.file_uploader("Clip MP4", type=["mp4"], help=f"Hasta {MAX_SECONDS} segundos y 10 MiB.")
+        clip = st.file_uploader("Archivo MP4", type=["mp4"], help=f"Hasta {MAX_SECONDS} segundos y 10 MB.")
         example = st.checkbox("Usar clip de capacitación", disabled=not SAMPLE_CLIP.is_file())
         submitted = st.form_submit_button("Analizar clip", type="primary")
     if submitted:
         st.session_state.pop("video_review", None)
-        if (clip is not None) == example:
-            st.warning("Selecciona un archivo o el clip de capacitación.")
+        if clip is not None and example:
+            st.warning("Para revisar tu archivo, desmarca «Usar clip de capacitación».")
+            return
+        if clip is None and not example:
+            st.warning("Adjunta un archivo MP4 o selecciona el clip de capacitación.")
             return
         content = SAMPLE_CLIP.read_bytes() if example else clip.getvalue()
         if len(content) > MAX_VIDEO_BYTES:
-            st.error("El clip supera 10 MiB.")
+            st.error("Adjunta un clip de hasta 10 MB.")
             return
         try:
             with st.spinner("Examinando el clip…"):
@@ -218,7 +215,7 @@ def clip_workspace():
     if "video_review" in st.session_state:
         content, result, example = st.session_state["video_review"]
         if example:
-            st.caption("Escena de capacitación del Sgt. David Greeson, U.S. Army. Recorte para demostración.")
+            st.caption("Clip de capacitación · Sgt. David Greeson, U.S. Army")
         show_clip(content, result)
 
 
@@ -250,17 +247,16 @@ def main():
     st.set_page_config(page_title="Factory Guardian", page_icon="🛡️", layout="wide",
                        initial_sidebar_state="auto")
     can_analyze_video = video_available()
-    workspace = navigation(can_analyze_video)
-    if workspace in {"overview", "assistant", "incidents", "guides"}:
-        st.caption("Registros y guías de demostración.")
+    knowledge = load_knowledge()
+    workspace = navigation(can_analyze_video, knowledge["notice"])
     if workspace == "overview":
-        overview(load_knowledge(), analyze)
+        overview(knowledge, analyze)
     elif workspace in {"visual", "assistant"}:
         image_workspace(visual_first=workspace == "visual")
     elif workspace == "incidents":
-        incidents_page(load_knowledge())
+        incidents_page(knowledge)
     elif workspace == "guides":
-        guides_page(load_knowledge())
+        guides_page(knowledge)
     elif workspace == "video":
         if can_analyze_video:
             st.subheader("Referencia de YouTube")
@@ -269,5 +265,3 @@ def main():
             st.divider()
             st.subheader("Analizar un clip MP4")
             clip_workspace()
-        else:
-            st.caption("Para analizar un MP4 autorizado, usa la instalación de Factory Guardian con el detector de video.")

@@ -37,7 +37,7 @@ from factory_guardian.bot import FactoryGuardianBot
 bot = FactoryGuardianBot()
 reply = bot.respond("Estado NM-001")
 print(reply.intent)  # consultar_estado
-print(reply.text)    # NM-001: Abierto. Zona: Cruce C.
+print(reply.text)    # El incidente NM-001 figura como «Abierto» en Cruce C.
 ```
 
 ## Base de conocimiento

@@ -75,5 +75,5 @@ def test_public_base_does_not_offer_unconfigured_video(tmp_path, monkeypatch):
     monkeypatch.setenv("FACTORY_GUARDIAN_VIDEO_MODEL", str(tmp_path / "missing"))
     app = AppTest.from_file(str(Path(__file__).resolve().parents[1] / "streamlit_app.py")).run()
     assert not app.exception
-    assert "Referencia de YouTube" in [button.label for button in app.sidebar.button]
+    assert "Videos de referencia" in [button.label for button in app.sidebar.button]
     assert "Revisión de video" not in [button.label for button in app.sidebar.button]
